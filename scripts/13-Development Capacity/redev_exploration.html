@@ -89,9 +89,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <body class="quarto-light">
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
   
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
 </div>
 <main class="content" id="quarto-document-content">
 
@@ -287,7 +289,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Expand to view code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>group_combined <span class="ot">&lt;-</span> bind_rows_df <span class="sc">|&gt;</span> </span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(source_df, id, base_id, yrbuilt_base, structure_type_base, units_base, </span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(source_df, base_id, yrbuilt_base, structure_type_base, units_base, </span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>           yrbuilt_current, structure_type_current, development_type) <span class="sc">|&gt;</span> </span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">units_current_sum=</span><span class="fu">sum</span>(units_current), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -304,7 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=149570)</span></span></th>
+<span class="stratn">(N=61423)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -314,19 +316,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td class="rowlabel">king</td>
-<td>65563 (43.8%)</td>
+<td>32877 (53.5%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">kitsap</td>
-<td>13766 (9.2%)</td>
+<td>7046 (11.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">pierce</td>
-<td>32133 (21.5%)</td>
+<td>16488 (26.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">snohomish</td>
-<td class="lastrow">38108 (25.5%)</td>
+<td class="lastrow">5012 (8.2%)</td>
 </tr>
 </tbody>
 </table>
@@ -739,7 +741,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=149570)</span></span></th>
+<span class="stratn">(N=61423)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -749,15 +751,15 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">new development</td>
-<td>89104 (59.6%)</td>
+<td>33934 (55.2%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">rebuild or remodel</td>
-<td>14811 (9.9%)</td>
+<td>14811 (24.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">redevelopment</td>
-<td class="lastrow">45655 (30.5%)</td>
+<td class="lastrow">12678 (20.6%)</td>
 </tr>
 </tbody>
 </table>
@@ -786,7 +788,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -796,11 +798,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">rebuild or remodel</td>
-<td>14811 (24.5%)</td>
+<td>14811 (53.9%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">redevelopment</td>
-<td class="lastrow">45655 (75.5%)</td>
+<td class="lastrow">12678 (46.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -832,15 +834,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=65563)</span></span></th>
+<span class="stratn">(N=32877)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=13766)</span></span></th>
+<span class="stratn">(N=7046)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=32133)</span></span></th>
+<span class="stratn">(N=16488)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=38108)</span></span></th>
+<span class="stratn">(N=5012)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=149570)</span></span></th>
+<span class="stratn">(N=61423)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -854,27 +856,27 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">new development</td>
-<td>28165 (43.0%)</td>
-<td>10421 (75.7%)</td>
-<td>30091 (93.6%)</td>
-<td>20427 (53.6%)</td>
-<td>89104 (59.6%)</td>
+<td>14059 (42.8%)</td>
+<td>4917 (69.8%)</td>
+<td>14827 (89.9%)</td>
+<td>131 (2.6%)</td>
+<td>33934 (55.2%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">rebuild or remodel</td>
-<td>9949 (15.2%)</td>
-<td>1229 (8.9%)</td>
-<td>1224 (3.8%)</td>
-<td>2409 (6.3%)</td>
-<td>14811 (9.9%)</td>
+<td>9949 (30.3%)</td>
+<td>1229 (17.4%)</td>
+<td>1224 (7.4%)</td>
+<td>2409 (48.1%)</td>
+<td>14811 (24.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">redevelopment</td>
-<td class="lastrow">27449 (41.9%)</td>
-<td class="lastrow">2116 (15.4%)</td>
-<td class="lastrow">818 (2.5%)</td>
-<td class="lastrow">15272 (40.1%)</td>
-<td class="lastrow">45655 (30.5%)</td>
+<td class="lastrow">8869 (27.0%)</td>
+<td class="lastrow">900 (12.8%)</td>
+<td class="lastrow">437 (2.7%)</td>
+<td class="lastrow">2472 (49.3%)</td>
+<td class="lastrow">12678 (20.6%)</td>
 </tr>
 </tbody>
 </table>
@@ -904,15 +906,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37398)</span></span></th>
+<span class="stratn">(N=18818)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3345)</span></span></th>
+<span class="stratn">(N=2129)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -926,19 +928,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">rebuild or remodel</td>
-<td>9949 (26.6%)</td>
-<td>1229 (36.7%)</td>
-<td>1224 (59.9%)</td>
-<td>2409 (13.6%)</td>
-<td>14811 (24.5%)</td>
+<td>9949 (52.9%)</td>
+<td>1229 (57.7%)</td>
+<td>1224 (73.7%)</td>
+<td>2409 (49.4%)</td>
+<td>14811 (53.9%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">redevelopment</td>
-<td class="lastrow">27449 (73.4%)</td>
-<td class="lastrow">2116 (63.3%)</td>
-<td class="lastrow">818 (40.1%)</td>
-<td class="lastrow">15272 (86.4%)</td>
-<td class="lastrow">45655 (75.5%)</td>
+<td class="lastrow">8869 (47.1%)</td>
+<td class="lastrow">900 (42.3%)</td>
+<td class="lastrow">437 (26.3%)</td>
+<td class="lastrow">2472 (50.6%)</td>
+<td class="lastrow">12678 (46.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -990,7 +992,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1000,27 +1002,27 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
-<td>54194 (89.6%)</td>
+<td>24961 (90.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
-<td>58 (0.1%)</td>
+<td>20 (0.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
-<td>4550 (7.5%)</td>
+<td>1377 (5.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
-<td>349 (0.6%)</td>
+<td>105 (0.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
-<td>95 (0.2%)</td>
+<td>28 (0.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
-<td>20 (0.0%)</td>
+<td>13 (0.0%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
@@ -1028,11 +1030,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="odd">
 <td class="rowlabel">mobile homes</td>
-<td>1105 (1.8%)</td>
+<td>945 (3.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -1062,9 +1064,9 @@ There were 150,361 total records in the original combined data set.</p>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">rebuild or remodel<br>
 <span class="stratn">(N=14811)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">redevelopment<br>
-<span class="stratn">(N=45655)</span></span></th>
+<span class="stratn">(N=12678)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1077,38 +1079,38 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
 <td>13928 (94.0%)</td>
-<td>40266 (88.2%)</td>
-<td>54194 (89.6%)</td>
+<td>11033 (87.0%)</td>
+<td>24961 (90.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
 <td>7 (0.0%)</td>
-<td>51 (0.1%)</td>
-<td>58 (0.1%)</td>
+<td>13 (0.1%)</td>
+<td>20 (0.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
 <td>73 (0.5%)</td>
-<td>4477 (9.8%)</td>
-<td>4550 (7.5%)</td>
+<td>1304 (10.3%)</td>
+<td>1377 (5.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
 <td>1 (0.0%)</td>
-<td>348 (0.8%)</td>
-<td>349 (0.6%)</td>
+<td>104 (0.8%)</td>
+<td>105 (0.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
 <td>2 (0.0%)</td>
-<td>93 (0.2%)</td>
-<td>95 (0.2%)</td>
+<td>26 (0.2%)</td>
+<td>28 (0.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
 <td>1 (0.0%)</td>
-<td>19 (0.0%)</td>
-<td>20 (0.0%)</td>
+<td>12 (0.1%)</td>
+<td>13 (0.0%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
@@ -1119,14 +1121,14 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="odd">
 <td class="rowlabel">mobile homes</td>
 <td>799 (5.4%)</td>
-<td>306 (0.7%)</td>
-<td>1105 (1.8%)</td>
+<td>146 (1.2%)</td>
+<td>945 (3.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">90 (0.2%)</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.3%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -1155,7 +1157,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1165,35 +1167,35 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
-<td>42642 (70.5%)</td>
+<td>22140 (80.5%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
-<td>15394 (25.5%)</td>
+<td>3159 (11.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
-<td>1424 (2.4%)</td>
+<td>1205 (4.4%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
-<td>92 (0.2%)</td>
+<td>87 (0.3%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
-<td>79 (0.1%)</td>
+<td>79 (0.3%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
-<td>142 (0.2%)</td>
+<td>142 (0.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
-<td>173 (0.3%)</td>
+<td>165 (0.6%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">mobile homes</td>
-<td class="lastrow">520 (0.9%)</td>
+<td class="lastrow">512 (1.9%)</td>
 </tr>
 </tbody>
 </table>
@@ -1223,9 +1225,9 @@ There were 150,361 total records in the original combined data set.</p>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">rebuild or remodel<br>
 <span class="stratn">(N=14811)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">redevelopment<br>
-<span class="stratn">(N=45655)</span></span></th>
+<span class="stratn">(N=12678)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1238,50 +1240,50 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
 <td>14260 (96.3%)</td>
-<td>28382 (62.2%)</td>
-<td>42642 (70.5%)</td>
+<td>7880 (62.2%)</td>
+<td>22140 (80.5%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
 <td>52 (0.4%)</td>
-<td>15342 (33.6%)</td>
-<td>15394 (25.5%)</td>
+<td>3107 (24.5%)</td>
+<td>3159 (11.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
 <td>57 (0.4%)</td>
-<td>1367 (3.0%)</td>
-<td>1424 (2.4%)</td>
+<td>1148 (9.1%)</td>
+<td>1205 (4.4%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
 <td>1 (0.0%)</td>
-<td>91 (0.2%)</td>
-<td>92 (0.2%)</td>
+<td>86 (0.7%)</td>
+<td>87 (0.3%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
 <td>1 (0.0%)</td>
-<td>78 (0.2%)</td>
-<td>79 (0.1%)</td>
+<td>78 (0.6%)</td>
+<td>79 (0.3%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
 <td>1 (0.0%)</td>
-<td>141 (0.3%)</td>
-<td>142 (0.2%)</td>
+<td>141 (1.1%)</td>
+<td>142 (0.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
 <td>0 (0%)</td>
-<td>173 (0.4%)</td>
-<td>173 (0.3%)</td>
+<td>165 (1.3%)</td>
+<td>165 (0.6%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">mobile homes</td>
 <td class="lastrow">439 (3.0%)</td>
-<td class="lastrow">81 (0.2%)</td>
-<td class="lastrow">520 (0.9%)</td>
+<td class="lastrow">73 (0.6%)</td>
+<td class="lastrow">512 (1.9%)</td>
 </tr>
 </tbody>
 </table>
@@ -1317,15 +1319,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37398)</span></span></th>
+<span class="stratn">(N=18818)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3345)</span></span></th>
+<span class="stratn">(N=2129)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1339,51 +1341,51 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
-<td>32521 (87.0%)</td>
-<td>2449 (73.2%)</td>
-<td>1770 (86.7%)</td>
-<td>17454 (98.7%)</td>
-<td>54194 (89.6%)</td>
+<td>17372 (92.3%)</td>
+<td>1365 (64.1%)</td>
+<td>1401 (84.3%)</td>
+<td>4823 (98.8%)</td>
+<td>24961 (90.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
-<td>56 (0.1%)</td>
+<td>18 (0.1%)</td>
 <td>0 (0%)</td>
 <td>2 (0.1%)</td>
 <td>0 (0%)</td>
-<td>58 (0.1%)</td>
+<td>20 (0.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
-<td>4304 (11.5%)</td>
-<td>43 (1.3%)</td>
-<td>28 (1.4%)</td>
-<td>175 (1.0%)</td>
-<td>4550 (7.5%)</td>
+<td>1280 (6.8%)</td>
+<td>24 (1.1%)</td>
+<td>27 (1.6%)</td>
+<td>46 (0.9%)</td>
+<td>1377 (5.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
-<td>344 (0.9%)</td>
+<td>100 (0.5%)</td>
 <td>2 (0.1%)</td>
-<td>1 (0.0%)</td>
+<td>1 (0.1%)</td>
 <td>2 (0.0%)</td>
-<td>349 (0.6%)</td>
+<td>105 (0.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
-<td>90 (0.2%)</td>
+<td>23 (0.1%)</td>
 <td>1 (0.0%)</td>
-<td>3 (0.1%)</td>
+<td>3 (0.2%)</td>
 <td>1 (0.0%)</td>
-<td>95 (0.2%)</td>
+<td>28 (0.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
-<td>17 (0.0%)</td>
+<td>10 (0.1%)</td>
 <td>0 (0%)</td>
 <td>2 (0.1%)</td>
 <td>1 (0.0%)</td>
-<td>20 (0.0%)</td>
+<td>13 (0.0%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
@@ -1395,19 +1397,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="odd">
 <td class="rowlabel">mobile homes</td>
-<td>42 (0.1%)</td>
-<td>780 (23.3%)</td>
-<td>236 (11.6%)</td>
-<td>47 (0.3%)</td>
-<td>1105 (1.8%)</td>
+<td>8 (0.0%)</td>
+<td>705 (33.1%)</td>
+<td>225 (13.5%)</td>
+<td>7 (0.1%)</td>
+<td>945 (3.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
-<td class="lastrow">20 (0.1%)</td>
-<td class="lastrow">70 (2.1%)</td>
+<td class="lastrow">3 (0.0%)</td>
+<td class="lastrow">32 (1.5%)</td>
 <td class="lastrow">0 (0%)</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -1440,15 +1442,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37398)</span></span></th>
+<span class="stratn">(N=18818)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3345)</span></span></th>
+<span class="stratn">(N=2129)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1462,67 +1464,67 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
-<td>23548 (63.0%)</td>
-<td>2733 (81.7%)</td>
-<td>1775 (86.9%)</td>
-<td>14586 (82.5%)</td>
-<td>42642 (70.5%)</td>
+<td>14584 (77.5%)</td>
+<td>1678 (78.8%)</td>
+<td>1424 (85.7%)</td>
+<td>4454 (91.3%)</td>
+<td>22140 (80.5%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
-<td>12396 (33.1%)</td>
-<td>167 (5.0%)</td>
-<td>31 (1.5%)</td>
-<td>2800 (15.8%)</td>
-<td>15394 (25.5%)</td>
+<td>2873 (15.3%)</td>
+<td>15 (0.7%)</td>
+<td>18 (1.1%)</td>
+<td>253 (5.2%)</td>
+<td>3159 (11.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
-<td>1081 (2.9%)</td>
-<td>29 (0.9%)</td>
-<td>72 (3.5%)</td>
-<td>242 (1.4%)</td>
-<td>1424 (2.4%)</td>
+<td>996 (5.3%)</td>
+<td>24 (1.1%)</td>
+<td>60 (3.6%)</td>
+<td>125 (2.6%)</td>
+<td>1205 (4.4%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
-<td>66 (0.2%)</td>
-<td>4 (0.1%)</td>
-<td>10 (0.5%)</td>
-<td>12 (0.1%)</td>
-<td>92 (0.2%)</td>
+<td>62 (0.3%)</td>
+<td>4 (0.2%)</td>
+<td>9 (0.5%)</td>
+<td>12 (0.2%)</td>
+<td>87 (0.3%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
-<td>48 (0.1%)</td>
-<td>6 (0.2%)</td>
-<td>16 (0.8%)</td>
-<td>9 (0.1%)</td>
-<td>79 (0.1%)</td>
+<td>48 (0.3%)</td>
+<td>6 (0.3%)</td>
+<td>16 (1.0%)</td>
+<td>9 (0.2%)</td>
+<td>79 (0.3%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
-<td>111 (0.3%)</td>
-<td>5 (0.1%)</td>
-<td>10 (0.5%)</td>
-<td>16 (0.1%)</td>
-<td>142 (0.2%)</td>
+<td>111 (0.6%)</td>
+<td>5 (0.2%)</td>
+<td>10 (0.6%)</td>
+<td>16 (0.3%)</td>
+<td>142 (0.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
-<td>148 (0.4%)</td>
+<td>144 (0.8%)</td>
 <td>2 (0.1%)</td>
-<td>7 (0.3%)</td>
-<td>16 (0.1%)</td>
-<td>173 (0.3%)</td>
+<td>7 (0.4%)</td>
+<td>12 (0.2%)</td>
+<td>165 (0.6%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">mobile homes</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">399 (11.9%)</td>
-<td class="lastrow">121 (5.9%)</td>
+<td class="lastrow">395 (18.6%)</td>
+<td class="lastrow">117 (7.0%)</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">520 (0.9%)</td>
+<td class="lastrow">512 (1.9%)</td>
 </tr>
 </tbody>
 </table>
@@ -1555,7 +1557,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1565,15 +1567,15 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">different</td>
-<td>18211 (30.1%)</td>
+<td>5516 (20.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">same</td>
-<td>42165 (69.7%)</td>
+<td>21938 (79.8%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -1606,23 +1608,23 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">single family detached<br>
-<span class="stratn">(N=42642)</span></span></th>
+<span class="stratn">(N=22140)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">single family attached<br>
-<span class="stratn">(N=15394)</span></span></th>
+<span class="stratn">(N=3159)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">multifamily 2-4 units<br>
-<span class="stratn">(N=1424)</span></span></th>
+<span class="stratn">(N=1205)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">multifamily 5-9 units<br>
-<span class="stratn">(N=92)</span></span></th>
+<span class="stratn">(N=87)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">multifamily 10-19 units<br>
 <span class="stratn">(N=79)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">multifamily 20-49 units<br>
 <span class="stratn">(N=142)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">multifamily 50+ units<br>
-<span class="stratn">(N=173)</span></span></th>
+<span class="stratn">(N=165)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">mobile homes<br>
-<span class="stratn">(N=520)</span></span></th>
+<span class="stratn">(N=512)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1640,75 +1642,75 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
-<td>41509 (97.3%)</td>
-<td>11065 (71.9%)</td>
-<td>1260 (88.5%)</td>
-<td>67 (72.8%)</td>
+<td>21335 (96.4%)</td>
+<td>2223 (70.4%)</td>
+<td>1058 (87.8%)</td>
+<td>63 (72.4%)</td>
 <td>52 (65.8%)</td>
 <td>76 (53.5%)</td>
-<td>95 (54.9%)</td>
-<td>70 (13.5%)</td>
-<td>54194 (89.6%)</td>
+<td>89 (53.9%)</td>
+<td>65 (12.7%)</td>
+<td>24961 (90.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
-<td>6 (0.0%)</td>
-<td>50 (0.3%)</td>
+<td>4 (0.0%)</td>
+<td>14 (0.4%)</td>
 <td>1 (0.1%)</td>
 <td>1 (1.1%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
-<td>58 (0.1%)</td>
+<td>20 (0.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
-<td>419 (1.0%)</td>
-<td>3866 (25.1%)</td>
-<td>150 (10.5%)</td>
-<td>17 (18.5%)</td>
+<td>270 (1.2%)</td>
+<td>857 (27.1%)</td>
+<td>136 (11.3%)</td>
+<td>16 (18.4%)</td>
 <td>21 (26.6%)</td>
 <td>45 (31.7%)</td>
-<td>29 (16.8%)</td>
+<td>29 (17.6%)</td>
 <td>3 (0.6%)</td>
-<td>4550 (7.5%)</td>
+<td>1377 (5.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
-<td>9 (0.0%)</td>
-<td>290 (1.9%)</td>
+<td>7 (0.0%)</td>
+<td>50 (1.6%)</td>
 <td>4 (0.3%)</td>
-<td>5 (5.4%)</td>
+<td>5 (5.7%)</td>
 <td>3 (3.8%)</td>
 <td>11 (7.7%)</td>
-<td>27 (15.6%)</td>
+<td>25 (15.2%)</td>
 <td>0 (0%)</td>
-<td>349 (0.6%)</td>
+<td>105 (0.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
 <td>1 (0.0%)</td>
-<td>78 (0.5%)</td>
+<td>11 (0.3%)</td>
 <td>1 (0.1%)</td>
 <td>0 (0%)</td>
 <td>1 (1.3%)</td>
 <td>5 (3.5%)</td>
-<td>9 (5.2%)</td>
+<td>9 (5.5%)</td>
 <td>0 (0%)</td>
-<td>95 (0.2%)</td>
+<td>28 (0.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
 <td>0 (0%)</td>
-<td>8 (0.1%)</td>
+<td>1 (0.0%)</td>
 <td>1 (0.1%)</td>
 <td>0 (0%)</td>
 <td>1 (1.3%)</td>
 <td>3 (2.1%)</td>
-<td>7 (4.0%)</td>
+<td>7 (4.2%)</td>
 <td>0 (0%)</td>
-<td>20 (0.0%)</td>
+<td>13 (0.0%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
@@ -1718,33 +1720,33 @@ There were 150,361 total records in the original combined data set.</p>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
-<td>5 (2.9%)</td>
+<td>5 (3.0%)</td>
 <td>0 (0%)</td>
 <td>5 (0.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">mobile homes</td>
-<td>623 (1.5%)</td>
-<td>37 (0.2%)</td>
-<td>2 (0.1%)</td>
+<td>500 (2.3%)</td>
+<td>3 (0.1%)</td>
+<td>2 (0.2%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
 <td>0 (0%)</td>
 <td>1 (0.6%)</td>
-<td>442 (85.0%)</td>
-<td>1105 (1.8%)</td>
+<td>439 (85.7%)</td>
+<td>945 (3.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
-<td class="lastrow">75 (0.2%)</td>
+<td class="lastrow">23 (0.1%)</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">5 (0.4%)</td>
-<td class="lastrow">2 (2.2%)</td>
+<td class="lastrow">2 (0.2%)</td>
+<td class="lastrow">2 (2.3%)</td>
 <td class="lastrow">1 (1.3%)</td>
 <td class="lastrow">2 (1.4%)</td>
 <td class="lastrow">0 (0%)</td>
 <td class="lastrow">5 (1.0%)</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -1887,15 +1889,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37398)</span></span></th>
+<span class="stratn">(N=18818)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3345)</span></span></th>
+<span class="stratn">(N=2129)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -1909,27 +1911,27 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">different</td>
-<td>13964 (37.3%)</td>
-<td>702 (21.0%)</td>
-<td>306 (15.0%)</td>
-<td>3239 (18.3%)</td>
-<td>18211 (30.1%)</td>
+<td>4336 (23.0%)</td>
+<td>455 (21.4%)</td>
+<td>268 (16.1%)</td>
+<td>457 (9.4%)</td>
+<td>5516 (20.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">same</td>
-<td>23414 (62.6%)</td>
-<td>2573 (76.9%)</td>
-<td>1736 (85.0%)</td>
-<td>14442 (81.7%)</td>
-<td>42165 (69.7%)</td>
+<td>14479 (76.9%)</td>
+<td>1642 (77.1%)</td>
+<td>1393 (83.9%)</td>
+<td>4424 (90.6%)</td>
+<td>21938 (79.8%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
-<td class="lastrow">20 (0.1%)</td>
-<td class="lastrow">70 (2.1%)</td>
+<td class="lastrow">3 (0.0%)</td>
+<td class="lastrow">32 (1.5%)</td>
 <td class="lastrow">0 (0%)</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -2027,9 +2029,9 @@ There were 150,361 total records in the original combined data set.</p>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">rebuild or remodel<br>
 <span class="stratn">(N=14811)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">redevelopment<br>
-<span class="stratn">(N=45655)</span></span></th>
+<span class="stratn">(N=12678)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2042,38 +2044,38 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
 <td>13928 (94.0%)</td>
-<td>40266 (88.2%)</td>
-<td>54194 (89.6%)</td>
+<td>11033 (87.0%)</td>
+<td>24961 (90.8%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
 <td>7 (0.0%)</td>
-<td>51 (0.1%)</td>
-<td>58 (0.1%)</td>
+<td>13 (0.1%)</td>
+<td>20 (0.1%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
 <td>73 (0.5%)</td>
-<td>4477 (9.8%)</td>
-<td>4550 (7.5%)</td>
+<td>1304 (10.3%)</td>
+<td>1377 (5.0%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
 <td>1 (0.0%)</td>
-<td>348 (0.8%)</td>
-<td>349 (0.6%)</td>
+<td>104 (0.8%)</td>
+<td>105 (0.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
 <td>2 (0.0%)</td>
-<td>93 (0.2%)</td>
-<td>95 (0.2%)</td>
+<td>26 (0.2%)</td>
+<td>28 (0.1%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
 <td>1 (0.0%)</td>
-<td>19 (0.0%)</td>
-<td>20 (0.0%)</td>
+<td>12 (0.1%)</td>
+<td>13 (0.0%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
@@ -2084,14 +2086,14 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="odd">
 <td class="rowlabel">mobile homes</td>
 <td>799 (5.4%)</td>
-<td>306 (0.7%)</td>
-<td>1105 (1.8%)</td>
+<td>146 (1.2%)</td>
+<td>945 (3.4%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel lastrow">Missing</td>
 <td class="lastrow">0 (0%)</td>
-<td class="lastrow">90 (0.2%)</td>
-<td class="lastrow">90 (0.1%)</td>
+<td class="lastrow">35 (0.3%)</td>
+<td class="lastrow">35 (0.1%)</td>
 </tr>
 </tbody>
 </table>
@@ -2123,9 +2125,9 @@ There were 150,361 total records in the original combined data set.</p>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">rebuild or remodel<br>
 <span class="stratn">(N=14811)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">redevelopment<br>
-<span class="stratn">(N=45655)</span></span></th>
+<span class="stratn">(N=12678)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60466)</span></span></th>
+<span class="stratn">(N=27489)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2138,50 +2140,50 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="even">
 <td class="rowlabel">single family detached</td>
 <td>14260 (96.3%)</td>
-<td>28382 (62.2%)</td>
-<td>42642 (70.5%)</td>
+<td>7880 (62.2%)</td>
+<td>22140 (80.5%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">single family attached</td>
 <td>52 (0.4%)</td>
-<td>15342 (33.6%)</td>
-<td>15394 (25.5%)</td>
+<td>3107 (24.5%)</td>
+<td>3159 (11.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 2-4 units</td>
 <td>57 (0.4%)</td>
-<td>1367 (3.0%)</td>
-<td>1424 (2.4%)</td>
+<td>1148 (9.1%)</td>
+<td>1205 (4.4%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 5-9 units</td>
 <td>1 (0.0%)</td>
-<td>91 (0.2%)</td>
-<td>92 (0.2%)</td>
+<td>86 (0.7%)</td>
+<td>87 (0.3%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 10-19 units</td>
 <td>1 (0.0%)</td>
-<td>78 (0.2%)</td>
-<td>79 (0.1%)</td>
+<td>78 (0.6%)</td>
+<td>79 (0.3%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel">multifamily 20-49 units</td>
 <td>1 (0.0%)</td>
-<td>141 (0.3%)</td>
-<td>142 (0.2%)</td>
+<td>141 (1.1%)</td>
+<td>142 (0.5%)</td>
 </tr>
 <tr class="even">
 <td class="rowlabel">multifamily 50+ units</td>
 <td>0 (0%)</td>
-<td>173 (0.4%)</td>
-<td>173 (0.3%)</td>
+<td>165 (1.3%)</td>
+<td>165 (0.6%)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">mobile homes</td>
 <td class="lastrow">439 (3.0%)</td>
-<td class="lastrow">81 (0.2%)</td>
-<td class="lastrow">520 (0.9%)</td>
+<td class="lastrow">73 (0.6%)</td>
+<td class="lastrow">512 (1.9%)</td>
 </tr>
 </tbody>
 </table>
@@ -2207,7 +2209,7 @@ There were 150,361 total records in the original combined data set.</p>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
-      0    1927    1950    1949    1970    2011      20 </code></pre>
+      0    1926    1949    1948    1966    2011       3 </code></pre>
 </div>
 </div>
 <p>The data have already been filtered so that the <code>new development</code> projects are not included. This means that the 3 NAs are missing data for <code>rebuild or remodel</code>/<code>redevelopment</code> projects. These NA records will be filtered out.</p>
@@ -2224,7 +2226,7 @@ There were 150,361 total records in the original combined data set.</p>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-   1875    1927    1950    1949    1970    2011 </code></pre>
+   1875    1926    1949    1948    1966    2011 </code></pre>
 </div>
 </div>
 <p>Current year built distribution:</p>
@@ -2304,7 +2306,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2314,11 +2316,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>69.7 (27.1)</td>
+<td>70.7 (26.4)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">68.0 [0, 140]</td>
+<td class="lastrow">70.0 [0, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -2461,15 +2463,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2483,19 +2485,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>75.6 (25.6)</td>
-<td>57.5 (26.1)</td>
-<td>75.2 (28.9)</td>
-<td>58.7 (26.0)</td>
-<td>69.7 (27.1)</td>
+<td>76.3 (23.7)</td>
+<td>53.5 (27.2)</td>
+<td>73.5 (30.1)</td>
+<td>55.6 (25.4)</td>
+<td>70.7 (26.4)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
 <td class="lastrow">73.0 [2.00, 125]</td>
-<td class="lastrow">54.0 [2.00, 140]</td>
-<td class="lastrow">76.0 [1.00, 135]</td>
-<td class="lastrow">54.0 [0, 135]</td>
-<td class="lastrow">68.0 [0, 140]</td>
+<td class="lastrow">47.0 [2.00, 140]</td>
+<td class="lastrow">74.0 [1.00, 135]</td>
+<td class="lastrow">51.0 [0, 135]</td>
+<td class="lastrow">70.0 [0, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -2686,7 +2688,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2696,7 +2698,7 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>1.39 (7.50)</td>
+<td>1.38 (9.84)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -2727,7 +2729,7 @@ There were 150,361 total records in the original combined data set.</p>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["source_df"],"name":[1],"type":["chr"],"align":["left"]},{"label":["id"],"name":[2],"type":["chr"],"align":["left"]},{"label":["base_id"],"name":[3],"type":["chr"],"align":["left"]},{"label":["yrbuilt_base"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["structure_type_base"],"name":[5],"type":["chr"],"align":["left"]},{"label":["units_base"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["yrbuilt_current"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["structure_type_current"],"name":[8],"type":["chr"],"align":["left"]},{"label":["development_type"],"name":[9],"type":["chr"],"align":["left"]},{"label":["units_current_sum"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["structure_type_base_ord"],"name":[11],"type":["fct"],"align":["left"]},{"label":["structure_type_current_ord"],"name":[12],"type":["fct"],"align":["left"]},{"label":["structure_change"],"name":[13],"type":["chr"],"align":["left"]},{"label":["time_span"],"name":[14],"type":["dbl"],"align":["right"]},{"label":["time_span_median"],"name":[15],"type":["dbl"],"align":["right"]},{"label":["time_span_mean"],"name":[16],"type":["dbl"],"align":["right"]},{"label":["time_span_county_median"],"name":[17],"type":["dbl"],"align":["right"]},{"label":["time_span_county_mean"],"name":[18],"type":["dbl"],"align":["right"]}],"data":[{"1":"king","2":"9822000060","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2017","8":"multifamily 50+ units","9":"redevelopment","10":"195","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"76","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000070","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2015","8":"multifamily 50+ units","9":"redevelopment","10":"83","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"74","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000130","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2018","8":"multifamily 50+ units","9":"redevelopment","10":"237","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"77","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000220","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2023","8":"multifamily 50+ units","9":"redevelopment","10":"262","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"82","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000230","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2021","8":"multifamily 20-49 units","9":"redevelopment","10":"139","11":"multifamily 5-9 units","12":"multifamily 20-49 units","13":"different","14":"80","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000290","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2018","8":"multifamily 50+ units","9":"redevelopment","10":"288","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"77","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000430","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2024","8":"multifamily 50+ units","9":"redevelopment","10":"187","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"83","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9822000760","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2024","8":"multifamily 50+ units","9":"redevelopment","10":"115","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"83","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9826700260","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2016","8":"multifamily 20-49 units","9":"redevelopment","10":"103","11":"multifamily 5-9 units","12":"multifamily 20-49 units","13":"different","14":"75","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"0656000141","3":"5334600000","4":"2000","5":"multifamily 50+ units","6":"272","7":"2017","8":"multifamily 50+ units","9":"redevelopment","10":"275","11":"multifamily 50+ units","12":"multifamily 50+ units","13":"same","14":"17","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"snohomish","2":"36350","3":"160053","4":"1968","5":"multifamily 5-9 units","6":"245","7":"2023","8":"multifamily 10-19 units","9":"redevelopment","10":"242","11":"multifamily 5-9 units","12":"multifamily 10-19 units","13":"different","14":"55","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"kitsap","2":"2135655","3":"2135655","4":"1993","5":"multifamily 5-9 units","6":"160","7":"2016","8":"multifamily 5-9 units","9":"redevelopment","10":"162","11":"multifamily 5-9 units","12":"multifamily 5-9 units","13":"same","14":"23","15":"68","16":"69.67723","17":"54","18":"57.48266"},{"1":"king","2":"9516100010","3":"1330870000","4":"1974","5":"single family detached","6":"128","7":"2015","8":"multifamily 50+ units","9":"redevelopment","10":"142","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"41","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9516100020","3":"1330870000","4":"1974","5":"single family detached","6":"128","7":"2015","8":"multifamily 50+ units","9":"redevelopment","10":"95","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"41","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9516100030","3":"1330870000","4":"1974","5":"single family detached","6":"128","7":"2019","8":"multifamily 50+ units","9":"redevelopment","10":"149","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"45","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9516100050","3":"1330870000","4":"1974","5":"mobile homes","6":"128","7":"2019","8":"multifamily 50+ units","9":"redevelopment","10":"225","11":"mobile homes","12":"multifamily 50+ units","13":"different","14":"45","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9516100060","3":"1330870000","4":"1974","5":"single family detached","6":"128","7":"2020","8":"multifamily 50+ units","9":"redevelopment","10":"76","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"46","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"9516100070","3":"1330870000","4":"1974","5":"single family detached","6":"128","7":"2020","8":"multifamily 50+ units","9":"redevelopment","10":"91","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"46","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"snohomish","2":"36353","3":"167866","4":"1997","5":"multifamily 50+ units","6":"119","7":"2025","8":"multifamily 50+ units","9":"redevelopment","10":"158","11":"multifamily 50+ units","12":"multifamily 50+ units","13":"same","14":"28","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"kitsap","2":"2125912","3":"2125912","4":"1993","5":"multifamily 10-19 units","6":"110","7":"2016","8":"multifamily 10-19 units","9":"rebuild or remodel","10":"110","11":"multifamily 10-19 units","12":"multifamily 10-19 units","13":"same","14":"23","15":"68","16":"69.67723","17":"54","18":"57.48266"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["source_df"],"name":[1],"type":["chr"],"align":["left"]},{"label":["base_id"],"name":[2],"type":["chr"],"align":["left"]},{"label":["yrbuilt_base"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["structure_type_base"],"name":[4],"type":["chr"],"align":["left"]},{"label":["units_base"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["yrbuilt_current"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["structure_type_current"],"name":[7],"type":["chr"],"align":["left"]},{"label":["development_type"],"name":[8],"type":["chr"],"align":["left"]},{"label":["units_current_sum"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["structure_type_base_ord"],"name":[10],"type":["fct"],"align":["left"]},{"label":["structure_type_current_ord"],"name":[11],"type":["fct"],"align":["left"]},{"label":["structure_change"],"name":[12],"type":["chr"],"align":["left"]},{"label":["time_span"],"name":[13],"type":["dbl"],"align":["right"]},{"label":["time_span_median"],"name":[14],"type":["dbl"],"align":["right"]},{"label":["time_span_mean"],"name":[15],"type":["dbl"],"align":["right"]},{"label":["time_span_county_median"],"name":[16],"type":["dbl"],"align":["right"]},{"label":["time_span_county_mean"],"name":[17],"type":["dbl"],"align":["right"]}],"data":[{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2015","7":"multifamily 50+ units","8":"redevelopment","9":"83","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"74","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2016","7":"multifamily 20-49 units","8":"redevelopment","9":"103","10":"multifamily 5-9 units","11":"multifamily 20-49 units","12":"different","13":"75","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2017","7":"multifamily 50+ units","8":"redevelopment","9":"195","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"76","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2018","7":"multifamily 50+ units","8":"redevelopment","9":"525","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"77","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2021","7":"multifamily 20-49 units","8":"redevelopment","9":"139","10":"multifamily 5-9 units","11":"multifamily 20-49 units","12":"different","13":"80","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2023","7":"multifamily 50+ units","8":"redevelopment","9":"262","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"82","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2024","7":"multifamily 50+ units","8":"redevelopment","9":"302","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"83","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"5334600000","3":"2000","4":"multifamily 50+ units","5":"272","6":"2017","7":"multifamily 50+ units","8":"redevelopment","9":"275","10":"multifamily 50+ units","11":"multifamily 50+ units","12":"same","13":"17","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"snohomish","2":"160053","3":"1968","4":"multifamily 5-9 units","5":"245","6":"2023","7":"multifamily 10-19 units","8":"redevelopment","9":"242","10":"multifamily 5-9 units","11":"multifamily 10-19 units","12":"different","13":"55","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"kitsap","2":"2135655","3":"1993","4":"multifamily 5-9 units","5":"160","6":"2016","7":"multifamily 5-9 units","8":"redevelopment","9":"162","10":"multifamily 5-9 units","11":"multifamily 5-9 units","12":"same","13":"23","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"king","2":"1330870000","3":"1974","4":"mobile homes","5":"128","6":"2019","7":"multifamily 50+ units","8":"redevelopment","9":"225","10":"mobile homes","11":"multifamily 50+ units","12":"different","13":"45","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"1330870000","3":"1974","4":"single family detached","5":"128","6":"2015","7":"multifamily 50+ units","8":"redevelopment","9":"237","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"41","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"1330870000","3":"1974","4":"single family detached","5":"128","6":"2019","7":"multifamily 50+ units","8":"redevelopment","9":"149","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"45","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"1330870000","3":"1974","4":"single family detached","5":"128","6":"2020","7":"multifamily 50+ units","8":"redevelopment","9":"167","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"46","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"snohomish","2":"167866","3":"1997","4":"multifamily 50+ units","5":"119","6":"2025","7":"multifamily 50+ units","8":"redevelopment","9":"158","10":"multifamily 50+ units","11":"multifamily 50+ units","12":"same","13":"28","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"kitsap","2":"2125912","3":"1993","4":"multifamily 10-19 units","5":"110","6":"2016","7":"multifamily 10-19 units","8":"rebuild or remodel","9":"110","10":"multifamily 10-19 units","11":"multifamily 10-19 units","12":"same","13":"23","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"kitsap","2":"1719210","3":"1977","4":"multifamily 5-9 units","5":"96","6":"2012","7":"multifamily 5-9 units","8":"rebuild or remodel","9":"96","10":"multifamily 5-9 units","11":"multifamily 5-9 units","12":"same","13":"35","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"king","2":"0526059175","3":"1986","4":"multifamily 10-19 units","5":"90","6":"2023","7":"multifamily 50+ units","8":"redevelopment","9":"312","10":"multifamily 10-19 units","11":"multifamily 50+ units","12":"different","13":"37","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"5457300410","3":"1948","4":"multifamily 50+ units","5":"66","6":"2023","7":"multifamily 50+ units","8":"redevelopment","9":"169","10":"multifamily 50+ units","11":"multifamily 50+ units","12":"same","13":"75","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"7227801055","3":"1959","4":"multifamily 2-4 units","5":"66","6":"2023","7":"multifamily 50+ units","8":"redevelopment","9":"108","10":"multifamily 2-4 units","11":"multifamily 50+ units","12":"different","13":"64","14":"70","15":"70.70944","16":"73","17":"76.33037"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -2750,7 +2752,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2760,7 +2762,7 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>1.66 (9.70)</td>
+<td>3.65 (15.2)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -2791,7 +2793,7 @@ There were 150,361 total records in the original combined data set.</p>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["source_df"],"name":[1],"type":["chr"],"align":["left"]},{"label":["id"],"name":[2],"type":["chr"],"align":["left"]},{"label":["base_id"],"name":[3],"type":["chr"],"align":["left"]},{"label":["yrbuilt_base"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["structure_type_base"],"name":[5],"type":["chr"],"align":["left"]},{"label":["units_base"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["yrbuilt_current"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["structure_type_current"],"name":[8],"type":["chr"],"align":["left"]},{"label":["development_type"],"name":[9],"type":["chr"],"align":["left"]},{"label":["units_current_sum"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["structure_type_base_ord"],"name":[11],"type":["fct"],"align":["left"]},{"label":["structure_type_current_ord"],"name":[12],"type":["fct"],"align":["left"]},{"label":["structure_change"],"name":[13],"type":["chr"],"align":["left"]},{"label":["time_span"],"name":[14],"type":["dbl"],"align":["right"]},{"label":["time_span_median"],"name":[15],"type":["dbl"],"align":["right"]},{"label":["time_span_mean"],"name":[16],"type":["dbl"],"align":["right"]},{"label":["time_span_county_median"],"name":[17],"type":["dbl"],"align":["right"]},{"label":["time_span_county_mean"],"name":[18],"type":["dbl"],"align":["right"]}],"data":[{"1":"snohomish","2":"123","3":"149761","4":"1935","5":"single family detached","6":"1","7":"2016","8":"multifamily 50+ units","9":"redevelopment","10":"554","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"81","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"king","2":"2881700368","3":"2881700368","4":"1947","5":"single family detached","6":"1","7":"2024","8":"multifamily 50+ units","9":"redevelopment","10":"550","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"77","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"0660001445","3":"0660001445","4":"1992","5":"multifamily 50+ units","6":"61","7":"2021","8":"multifamily 50+ units","9":"redevelopment","10":"454","11":"multifamily 50+ units","12":"multifamily 50+ units","13":"same","14":"29","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"1142000990","3":"1142000990","4":"1909","5":"multifamily 10-19 units","6":"17","7":"2021","8":"multifamily 50+ units","9":"redevelopment","10":"402","11":"multifamily 10-19 units","12":"multifamily 50+ units","13":"different","14":"112","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"0726049051","3":"0726049051","4":"1951","5":"multifamily 5-9 units","6":"50","7":"2024","8":"multifamily 50+ units","9":"redevelopment","10":"399","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"73","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"snohomish","2":"462","3":"146846","4":"1947","5":"single family detached","6":"1","7":"2013","8":"multifamily 50+ units","9":"redevelopment","10":"399","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"66","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"snohomish","2":"461","3":"146850","4":"1941","5":"single family detached","6":"2","7":"2014","8":"multifamily 50+ units","9":"redevelopment","10":"383","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"73","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"snohomish","2":"36672","3":"161192","4":"1901","5":"single family detached","6":"1","7":"2013","8":"multifamily 20-49 units","9":"redevelopment","10":"372","11":"single family detached","12":"multifamily 20-49 units","13":"different","14":"112","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"kitsap","2":"2687838","3":"2108413","4":"1986","5":"single family detached","6":"1","7":"2023","8":"multifamily 20-49 units","9":"redevelopment","10":"344","11":"single family detached","12":"multifamily 20-49 units","13":"different","14":"37","15":"68","16":"69.67723","17":"54","18":"57.48266"},{"1":"king","2":"1978200025","3":"1978200025","4":"1916","5":"multifamily 50+ units","6":"56","7":"2014","8":"multifamily 50+ units","9":"redevelopment","10":"335","11":"multifamily 50+ units","12":"multifamily 50+ units","13":"same","14":"98","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"kitsap","2":"2687820","3":"2275014","4":"1963","5":"single family detached","6":"1","7":"2022","8":"multifamily 10-19 units","9":"redevelopment","10":"324","11":"single family detached","12":"multifamily 10-19 units","13":"different","14":"59","15":"68","16":"69.67723","17":"54","18":"57.48266"},{"1":"king","2":"0526059175","3":"0526059175","4":"1986","5":"multifamily 10-19 units","6":"90","7":"2023","8":"multifamily 50+ units","9":"redevelopment","10":"312","11":"multifamily 10-19 units","12":"multifamily 50+ units","13":"different","14":"37","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"3235100240","3":"3235100240","4":"1948","5":"single family detached","6":"1","7":"2025","8":"multifamily 50+ units","9":"redevelopment","10":"299","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"77","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"snohomish","2":"167","3":"146614","4":"1910","5":"single family detached","6":"1","7":"2022","8":"multifamily 50+ units","9":"redevelopment","10":"295","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"112","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"king","2":"0921059153","3":"0921059153","4":"1974","5":"single family detached","6":"1","7":"2017","8":"multifamily 10-19 units","9":"redevelopment","10":"294","11":"single family detached","12":"multifamily 10-19 units","13":"different","14":"43","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"kitsap","2":"2510477","3":"2510477","4":"1966","5":"single family detached","6":"1","7":"2025","8":"multifamily 20-49 units","9":"redevelopment","10":"291","11":"single family detached","12":"multifamily 20-49 units","13":"different","14":"59","15":"68","16":"69.67723","17":"54","18":"57.48266"},{"1":"king","2":"9822000290","3":"9821700005","4":"1941","5":"multifamily 5-9 units","6":"580","7":"2018","8":"multifamily 50+ units","9":"redevelopment","10":"288","11":"multifamily 5-9 units","12":"multifamily 50+ units","13":"different","14":"77","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"king","2":"1522049042","3":"1522049042","4":"1958","5":"single family detached","6":"1","7":"2021","8":"multifamily 50+ units","9":"redevelopment","10":"283","11":"single family detached","12":"multifamily 50+ units","13":"different","14":"63","15":"68","16":"69.67723","17":"73","18":"75.64233"},{"1":"snohomish","2":"36407","3":"174846","4":"1924","5":"single family detached","6":"1","7":"2016","8":"multifamily 20-49 units","9":"redevelopment","10":"276","11":"single family detached","12":"multifamily 20-49 units","13":"different","14":"92","15":"68","16":"69.67723","17":"54","18":"58.73650"},{"1":"king","2":"0656000141","3":"5334600000","4":"2000","5":"multifamily 50+ units","6":"272","7":"2017","8":"multifamily 50+ units","9":"redevelopment","10":"275","11":"multifamily 50+ units","12":"multifamily 50+ units","13":"same","14":"17","15":"68","16":"69.67723","17":"73","18":"75.64233"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["source_df"],"name":[1],"type":["chr"],"align":["left"]},{"label":["base_id"],"name":[2],"type":["chr"],"align":["left"]},{"label":["yrbuilt_base"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["structure_type_base"],"name":[4],"type":["chr"],"align":["left"]},{"label":["units_base"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["yrbuilt_current"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["structure_type_current"],"name":[7],"type":["chr"],"align":["left"]},{"label":["development_type"],"name":[8],"type":["chr"],"align":["left"]},{"label":["units_current_sum"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["structure_type_base_ord"],"name":[10],"type":["fct"],"align":["left"]},{"label":["structure_type_current_ord"],"name":[11],"type":["fct"],"align":["left"]},{"label":["structure_change"],"name":[12],"type":["chr"],"align":["left"]},{"label":["time_span"],"name":[13],"type":["dbl"],"align":["right"]},{"label":["time_span_median"],"name":[14],"type":["dbl"],"align":["right"]},{"label":["time_span_mean"],"name":[15],"type":["dbl"],"align":["right"]},{"label":["time_span_county_median"],"name":[16],"type":["dbl"],"align":["right"]},{"label":["time_span_county_mean"],"name":[17],"type":["dbl"],"align":["right"]}],"data":[{"1":"snohomish","2":"149761","3":"1935","4":"single family detached","5":"1","6":"2016","7":"multifamily 50+ units","8":"redevelopment","9":"554","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"81","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"king","2":"2881700368","3":"1947","4":"single family detached","5":"1","6":"2024","7":"multifamily 50+ units","8":"redevelopment","9":"550","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"77","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2018","7":"multifamily 50+ units","8":"redevelopment","9":"525","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"77","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"0660001445","3":"1992","4":"multifamily 50+ units","5":"61","6":"2021","7":"multifamily 50+ units","8":"redevelopment","9":"454","10":"multifamily 50+ units","11":"multifamily 50+ units","12":"same","13":"29","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"1142000990","3":"1909","4":"multifamily 10-19 units","5":"17","6":"2021","7":"multifamily 50+ units","8":"redevelopment","9":"402","10":"multifamily 10-19 units","11":"multifamily 50+ units","12":"different","13":"112","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"0726049051","3":"1951","4":"multifamily 5-9 units","5":"50","6":"2024","7":"multifamily 50+ units","8":"redevelopment","9":"399","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"73","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"snohomish","2":"146846","3":"1947","4":"single family detached","5":"1","6":"2013","7":"multifamily 50+ units","8":"redevelopment","9":"399","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"66","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"snohomish","2":"146850","3":"1941","4":"single family detached","5":"2","6":"2014","7":"multifamily 50+ units","8":"redevelopment","9":"383","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"73","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"snohomish","2":"161192","3":"1901","4":"single family detached","5":"1","6":"2013","7":"multifamily 20-49 units","8":"redevelopment","9":"372","10":"single family detached","11":"multifamily 20-49 units","12":"different","13":"112","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"kitsap","2":"2108413","3":"1986","4":"single family detached","5":"1","6":"2023","7":"multifamily 20-49 units","8":"redevelopment","9":"344","10":"single family detached","11":"multifamily 20-49 units","12":"different","13":"37","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"king","2":"1978200025","3":"1916","4":"multifamily 50+ units","5":"56","6":"2014","7":"multifamily 50+ units","8":"redevelopment","9":"335","10":"multifamily 50+ units","11":"multifamily 50+ units","12":"same","13":"98","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"kitsap","2":"2275014","3":"1963","4":"single family detached","5":"1","6":"2022","7":"multifamily 10-19 units","8":"redevelopment","9":"324","10":"single family detached","11":"multifamily 10-19 units","12":"different","13":"59","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"snohomish","2":"136117","3":"1968","4":"single family detached","5":"1","6":"2020","7":"multifamily 50+ units","8":"redevelopment","9":"322","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"52","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"king","2":"0526059175","3":"1986","4":"multifamily 10-19 units","5":"90","6":"2023","7":"multifamily 50+ units","8":"redevelopment","9":"312","10":"multifamily 10-19 units","11":"multifamily 50+ units","12":"different","13":"37","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"9821700005","3":"1941","4":"multifamily 5-9 units","5":"580","6":"2024","7":"multifamily 50+ units","8":"redevelopment","9":"302","10":"multifamily 5-9 units","11":"multifamily 50+ units","12":"different","13":"83","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"king","2":"3235100240","3":"1948","4":"single family detached","5":"1","6":"2025","7":"multifamily 50+ units","8":"redevelopment","9":"299","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"77","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"snohomish","2":"146614","3":"1910","4":"single family detached","5":"1","6":"2022","7":"multifamily 50+ units","8":"redevelopment","9":"295","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"112","14":"70","15":"70.70944","16":"51","17":"55.59455"},{"1":"king","2":"0921059153","3":"1974","4":"single family detached","5":"1","6":"2017","7":"multifamily 10-19 units","8":"redevelopment","9":"294","10":"single family detached","11":"multifamily 10-19 units","12":"different","13":"43","14":"70","15":"70.70944","16":"73","17":"76.33037"},{"1":"kitsap","2":"2510477","3":"1966","4":"single family detached","5":"1","6":"2025","7":"multifamily 20-49 units","8":"redevelopment","9":"291","10":"single family detached","11":"multifamily 20-49 units","12":"different","13":"59","14":"70","15":"70.70944","16":"47","17":"53.47744"},{"1":"snohomish","2":"16192","3":"1959","4":"single family detached","5":"2","6":"2022","7":"multifamily 50+ units","8":"redevelopment","9":"288","10":"single family detached","11":"multifamily 50+ units","12":"different","13":"63","14":"70","15":"70.70944","16":"51","17":"55.59455"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -2904,15 +2906,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2926,11 +2928,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>1.51 (9.35)</td>
-<td>1.22 (3.75)</td>
-<td>1.12 (1.04)</td>
-<td>1.18 (2.15)</td>
-<td>1.39 (7.50)</td>
+<td>1.47 (11.6)</td>
+<td>1.25 (4.67)</td>
+<td>1.13 (1.15)</td>
+<td>1.17 (3.96)</td>
+<td>1.38 (9.84)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -2968,15 +2970,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -2990,11 +2992,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>1.78 (10.1)</td>
-<td>1.89 (11.5)</td>
-<td>1.81 (7.20)</td>
-<td>1.34 (8.60)</td>
-<td>1.66 (9.70)</td>
+<td>3.54 (14.8)</td>
+<td>2.97 (14.7)</td>
+<td>2.22 (8.11)</td>
+<td>4.86 (18.4)</td>
+<td>3.65 (15.2)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -3086,7 +3088,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3096,7 +3098,7 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.276 (10.2)</td>
+<td>2.27 (15.0)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -3174,15 +3176,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3196,16 +3198,16 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.274 (11.0)</td>
-<td>0.670 (10.9)</td>
-<td>0.687 (6.95)</td>
-<td>0.158 (8.35)</td>
-<td>0.276 (10.2)</td>
+<td>2.07 (14.7)</td>
+<td>1.72 (14.0)</td>
+<td>1.09 (7.84)</td>
+<td>3.69 (17.9)</td>
+<td>2.27 (15.0)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
 <td class="lastrow">0 [-497, 549]</td>
-<td class="lastrow">0 [-7.00, 343]</td>
+<td class="lastrow">0 [-3.00, 343]</td>
 <td class="lastrow">0 [-25.0, 150]</td>
 <td class="lastrow">0 [-32.0, 553]</td>
 <td class="lastrow">0 [-497, 553]</td>
@@ -3291,9 +3293,9 @@ There were 150,361 total records in the original combined data set.</p>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">rebuild or remodel<br>
 <span class="stratn">(N=14810)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">redevelopment<br>
-<span class="stratn">(N=45635)</span></span></th>
+<span class="stratn">(N=12675)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3306,13 +3308,13 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
 <td>-0.000675 (0.0678)</td>
-<td>0.366 (11.7)</td>
-<td>0.276 (10.2)</td>
+<td>4.93 (21.8)</td>
+<td>2.27 (15.0)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
 <td class="lastrow">0 [-8.00, 0]</td>
-<td class="lastrow">0 [-497, 553]</td>
+<td class="lastrow">2.00 [-497, 553]</td>
 <td class="lastrow">0 [-497, 553]</td>
 </tr>
 </tbody>
@@ -3497,7 +3499,8 @@ There were 150,361 total records in the original combined data set.</p>
 <h5 class="anchored" data-anchor-id="redevelop">Redevelop</h5>
 <ol type="1">
 <li>Age: 70 years</li>
-<li>Development Factor: 4</li>
+<li>Development Factor: 2 <em>(based on median - more conservative)</em><br>
+OR - [2. Development Factor: 4 <em>(based on mean - less conservative)</em>]</li>
 </ol>
 </section>
 </section>
@@ -3515,7 +3518,8 @@ There were 150,361 total records in the original combined data set.</p>
 <h5 class="anchored" data-anchor-id="redevelop-1">Redevelop</h5>
 <ol type="1">
 <li>Ages: 75, 55, 80, 55</li>
-<li>Development Factors: 2, 1, 1, 3</li>
+<li>Development Factors: 2, 1, 1, 3 <em>(based on median - more conservative)</em><br>
+[OR - 2. Development Factors: 4, 4, 4, 7 <em>(based on mean - less conservative)</em>]</li>
 </ol>
 <p><a href="#top">Back to top</a></p>
 </section>
@@ -3530,7 +3534,7 @@ There were 150,361 total records in the original combined data set.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Expand to view code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table1</span>(<span class="sc">~</span>time_span, <span class="at">data =</span> redev_ordered_filter_calc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table1</span>(<span class="sc">~</span>time_span, <span class="at">data =</span> redev_units)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="Rtable1">
@@ -3543,7 +3547,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3553,11 +3557,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>69.7 (27.1)</td>
+<td>70.7 (26.4)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">68.0 [0, 140]</td>
+<td class="lastrow">70.0 [0, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -3571,7 +3575,7 @@ There were 150,361 total records in the original combined data set.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Expand to view code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table1</span>(<span class="sc">~</span>time_span <span class="sc">|</span> source_df, <span class="at">data =</span> redev_ordered_filter_calc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table1</span>(<span class="sc">~</span>time_span <span class="sc">|</span> source_df, <span class="at">data =</span> redev_units)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div class="Rtable1">
@@ -3588,15 +3592,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3610,19 +3614,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>75.6 (25.6)</td>
-<td>57.5 (26.1)</td>
-<td>75.2 (28.9)</td>
-<td>58.7 (26.0)</td>
-<td>69.7 (27.1)</td>
+<td>76.3 (23.7)</td>
+<td>53.5 (27.2)</td>
+<td>73.5 (30.1)</td>
+<td>55.6 (25.4)</td>
+<td>70.7 (26.4)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
 <td class="lastrow">73.0 [2.00, 125]</td>
-<td class="lastrow">54.0 [2.00, 140]</td>
-<td class="lastrow">76.0 [1.00, 135]</td>
-<td class="lastrow">54.0 [0, 135]</td>
-<td class="lastrow">68.0 [0, 140]</td>
+<td class="lastrow">47.0 [2.00, 140]</td>
+<td class="lastrow">74.0 [1.00, 135]</td>
+<td class="lastrow">51.0 [0, 135]</td>
+<td class="lastrow">70.0 [0, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -3652,7 +3656,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3662,7 +3666,7 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.276 (10.2)</td>
+<td>2.27 (15.0)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
@@ -3697,15 +3701,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=37378)</span></span></th>
+<span class="stratn">(N=18815)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=3344)</span></span></th>
+<span class="stratn">(N=2128)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=2042)</span></span></th>
+<span class="stratn">(N=1661)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=17681)</span></span></th>
+<span class="stratn">(N=4881)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=60445)</span></span></th>
+<span class="stratn">(N=27485)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3719,16 +3723,16 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.274 (11.0)</td>
-<td>0.670 (10.9)</td>
-<td>0.687 (6.95)</td>
-<td>0.158 (8.35)</td>
-<td>0.276 (10.2)</td>
+<td>2.07 (14.7)</td>
+<td>1.72 (14.0)</td>
+<td>1.09 (7.84)</td>
+<td>3.69 (17.9)</td>
+<td>2.27 (15.0)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
 <td class="lastrow">0 [-497, 549]</td>
-<td class="lastrow">0 [-7.00, 343]</td>
+<td class="lastrow">0 [-3.00, 343]</td>
 <td class="lastrow">0 [-25.0, 150]</td>
 <td class="lastrow">0 [-32.0, 553]</td>
 <td class="lastrow">0 [-497, 553]</td>
@@ -3767,7 +3771,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=45635)</span></span></th>
+<span class="stratn">(N=12675)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3777,11 +3781,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>70.3 (27.6)</td>
+<td>74.3 (26.9)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">69.0 [1.00, 140]</td>
+<td class="lastrow">73.0 [1.00, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -3812,15 +3816,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=27429)</span></span></th>
+<span class="stratn">(N=8866)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=2116)</span></span></th>
+<span class="stratn">(N=900)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=818)</span></span></th>
+<span class="stratn">(N=437)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=15272)</span></span></th>
+<span class="stratn">(N=2472)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=45635)</span></span></th>
+<span class="stratn">(N=12675)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3834,19 +3838,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>76.4 (26.7)</td>
-<td>62.9 (25.1)</td>
-<td>82.4 (24.8)</td>
-<td>59.8 (26.0)</td>
-<td>70.3 (27.6)</td>
+<td>79.6 (25.1)</td>
+<td>60.7 (28.2)</td>
+<td>82.3 (27.0)</td>
+<td>58.9 (24.9)</td>
+<td>74.3 (26.9)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">74.0 [2.00, 125]</td>
-<td class="lastrow">59.0 [4.00, 140]</td>
-<td class="lastrow">88.0 [9.00, 135]</td>
+<td class="lastrow">78.0 [2.00, 125]</td>
+<td class="lastrow">58.5 [4.00, 140]</td>
+<td class="lastrow">82.0 [9.00, 135]</td>
 <td class="lastrow">55.0 [1.00, 135]</td>
-<td class="lastrow">69.0 [1.00, 140]</td>
+<td class="lastrow">73.0 [1.00, 140]</td>
 </tr>
 </tbody>
 </table>
@@ -3876,7 +3880,7 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=45635)</span></span></th>
+<span class="stratn">(N=12675)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3886,11 +3890,11 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.366 (11.7)</td>
+<td>4.93 (21.8)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">0 [-497, 553]</td>
+<td class="lastrow">2.00 [-497, 553]</td>
 </tr>
 </tbody>
 </table>
@@ -3921,15 +3925,15 @@ There were 150,361 total records in the original combined data set.</p>
 <tr class="header">
 <th class="rowlabel firstrow lastrow" data-quarto-table-cell-role="th"></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">king<br>
-<span class="stratn">(N=27429)</span></span></th>
+<span class="stratn">(N=8866)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">kitsap<br>
-<span class="stratn">(N=2116)</span></span></th>
+<span class="stratn">(N=900)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">pierce<br>
-<span class="stratn">(N=818)</span></span></th>
+<span class="stratn">(N=437)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">snohomish<br>
-<span class="stratn">(N=15272)</span></span></th>
+<span class="stratn">(N=2472)</span></span></th>
 <th class="firstrow lastrow" data-quarto-table-cell-role="th"><span class="stratlabel">Overall<br>
-<span class="stratn">(N=45635)</span></span></th>
+<span class="stratn">(N=12675)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -3943,19 +3947,19 @@ There were 150,361 total records in the original combined data set.</p>
 </tr>
 <tr class="even">
 <td class="rowlabel">Mean (SD)</td>
-<td>0.373 (12.8)</td>
-<td>1.06 (13.7)</td>
-<td>1.73 (10.9)</td>
-<td>0.183 (8.98)</td>
-<td>0.366 (11.7)</td>
+<td>4.39 (21.2)</td>
+<td>4.07 (21.3)</td>
+<td>4.18 (14.9)</td>
+<td>7.29 (24.6)</td>
+<td>4.93 (21.8)</td>
 </tr>
 <tr class="odd">
 <td class="rowlabel lastrow">Median [Min, Max]</td>
-<td class="lastrow">0 [-497, 549]</td>
-<td class="lastrow">0 [-7.00, 343]</td>
-<td class="lastrow">0 [-25.0, 150]</td>
-<td class="lastrow">0 [-32.0, 553]</td>
-<td class="lastrow">0 [-497, 553]</td>
+<td class="lastrow">2.00 [-497, 549]</td>
+<td class="lastrow">1.00 [-3.00, 343]</td>
+<td class="lastrow">1.00 [-25.0, 150]</td>
+<td class="lastrow">3.00 [-32.0, 553]</td>
+<td class="lastrow">2.00 [-497, 553]</td>
 </tr>
 </tbody>
 </table>

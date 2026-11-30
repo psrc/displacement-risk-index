@@ -7,9 +7,9 @@ date-format: long
 format: 
   html:
     toc: true
-    toc-location: right-body
+    toc-location: left
     toc-expand: 2
-    toc-depth: 7
+    toc-depth: 4
     toc-title: "Contents"
     message: false
     warning: false
@@ -18,32 +18,33 @@ format:
 editor: visual
 ---
 
-::: panel-tabset
+::::: panel-tabset
 ## Research Questions
-To update the Displacement Risk Map, we are revisiting the development capacity indicator. In previous iterations of this mapping tool, there were a few assumptions applied to determine which parcels were at risk of development. The previous methodology, from the 2021 update, is documented in our network drive (`Y:\VISION 2050\Data\Displacement\Displacement Index 2021\docs\ByIndicator\DevelopmentCapacity_BY2018-2021-11-29.pdf`). Some of the considerations include: 
 
-* having residential units
-* occupied by a household
-* age of the current building
-* a development proposal on its parcel
+To update the Displacement Risk Map, we are revisiting the development capacity indicator. In previous iterations of this mapping tool, there were a few assumptions applied to determine which parcels were at risk of development. The previous methodology, from the 2021 update, is documented in our network drive (`Y:\VISION 2050\Data\Displacement\Displacement Index 2021\docs\ByIndicator\DevelopmentCapacity_BY2018-2021-11-29.pdf`). Some of the considerations include:
 
-When the previous methodology was applied to the 2026 update, the percentage of parcels at risk of development jumped to 39% (previously 7%). This large increase prompted a discussion about the assumptions that were used in previous updates. Additional information about the methodology and some exploration into alternatives is available in a PowerPoint presentation that Hana created in October 2026 (`Y:\VISION 2050\Data\Displacement\Displacement Index 2026\data\13-Development Capacity\method-exploration-2026\Capacity-Based Displacement Risk.pptx`). An additional mapping resource to explore alternatives was created in November 2026 (`...\method-exploration-2026\displacement_filters_map.html`). 
+- having residential units
+- occupied by a household
+- age of the current building
+- a development proposal on its parcel
+
+When the previous methodology was applied to the 2026 update, the percentage of parcels at risk of development jumped to 39% (previously 7%). This large increase prompted a discussion about the assumptions that were used in previous updates. Additional information about the methodology and some exploration into alternatives is available in a PowerPoint presentation that Hana created in October 2026 (`Y:\VISION 2050\Data\Displacement\Displacement Index 2026\data\13-Development Capacity\method-exploration-2026\Capacity-Based Displacement Risk.pptx`). An additional mapping resource to explore alternatives was created in November 2026 (`...\method-exploration-2026\displacement_filters_map.html`).
 
 Through this exploration we are using parcel-level housing estimates tables to reconsider two settings:
 
-1. **Building age limit** - comparing the base build year and the current build year of the existing structure. Previously, an age limit of 8 years was applied.  
-2. **Development factor** - the development proposal's number of units compared to the number of units in the existing structure. Previously, a factor of 1 was applied, meaning that the new proposed structure needed to have at least 1x the previous number of units. 
+1.  **Building age limit** - comparing the base build year and the current build year of the existing structure. Previously, an age limit of 8 years was applied.\
+2.  **Development factor** - the development proposal's number of units compared to the number of units in the existing structure. Previously, a factor of 1 was applied, meaning that the new proposed structure needed to have at least 1x the previous number of units.
 
 Upon reflection, 8 years seems too young for a building to be at increased redevelopment risk - for this update (2026), any structures that were built before 2018 would be at risk. Additionally, a development factor of 1 does not seem to be realistic for developers to consider redeveloping parcels (that would lead to residential displacement) because of profitability.
 
-In this analysis we explore data at the parcel-level to determine the average/median age of buildings that are redeveloped and how much larger these redeveloped parcels become. We will be looking at the region as a whole along with county-specific values. The data do not allow us to do sub-county level analysis. 
-
-
+In this analysis we explore data at the parcel-level to determine the average/median age of buildings that are redeveloped and how much larger these redeveloped parcels become. We will be looking at the region as a whole along with county-specific values. The data do not allow us to do sub-county level analysis.
 
 [Back to top](#top)
 
 ## Set up
+
 ### Libraries
+
 ```{r}
 # Packages ----------------------------------------------------------------
 # Basic data processing
@@ -64,6 +65,7 @@ library(ggpmisc) #add trend line to ggplot
 ```
 
 ### Access Data
+
 ```{r}
 network_drive <- "J:/Projects/Assessor/assessor_permit/data_requests/development_capacity_indicator"
 
@@ -92,47 +94,60 @@ bind_rows_df <- bind_rows(list(king = king, kitsap = kitsap,
 ```
 
 ## Exploration
-::: {.panel-tabset}
+
+::: panel-tabset
 ### Basics
+
 #### All records
+
 ```{r}
 table1(~source_df, data=bind_rows_df)
 ```
-There are 150,361 records in the combined data set, almost half of them are in King County. 
+
+There are 150,361 records in the combined data set, almost half of them are in King County.
 
 Example of the data set:
+
 ```{r}
 bind_rows_df |> 
   head(10) |> 
   rmarkdown::paged_table()
 ```
-Some of the rows represent duplicates - same base parcel, but multiple redeveloped units. For example, `base_id = 0001800088`, was originally built in 1925 as a detached single-family home, but was redeveloped in 2017 as 6 attached single-family homes. As a result, there are 6 records in the data set - same `base_id` (0001800088), with 6 new current ids (`id`). 
+
+Some of the rows represent duplicates - same base parcel, but multiple redeveloped units. For example, `base_id = 0001800088`, was originally built in 1925 as a detached single-family home, but was redeveloped in 2017 as 6 attached single-family homes. As a result, there are 6 records in the data set - same `base_id` (0001800088), with 6 new current ids (`id`).
 
 #### Refining to unique records
+
 In order to determine the 1-to-many relationships (one structure on a parcel gets redeveloped to multiple units), we will group on the (duplicated) `base_id` field and sum the number of current units.
 
 The number of grouped records by county:
+
 ```{r}
 group_combined <- bind_rows_df |> 
-  group_by(source_df, id, base_id, yrbuilt_base, structure_type_base, units_base, 
+  group_by(source_df, base_id, yrbuilt_base, structure_type_base, units_base, 
            yrbuilt_current, structure_type_current, development_type) |> 
   summarise(units_current_sum=sum(units_current), .groups = "drop")
 
 table1(~source_df, data=group_combined)
 ```
-When the data are grouped by the base_id, there are 61,423 records (compared to to the total number of records in the original data set - 150,361). This smaller number of records represents the number of base/original parcels. A little over half of the base parcels are located in King County (54%) - a larger proportion than the proportion of all records (44%). 
+
+When the data are grouped by the base_id, there are 61,423 records (compared to to the total number of records in the original data set - 150,361). This smaller number of records represents the number of base/original parcels. A little over half of the base parcels are located in King County (54%) - a larger proportion than the proportion of all records (44%).
 
 ##### Duplicate Current IDs?
-There were quite a few duplicate `base_id`s because of redevelopment, but are there any duplicate current ids? This could suggest that parcels are being combined in a redevelopment project.  
-There were 150,361 total records in the original combined data set. 
+
+There were quite a few duplicate `base_id`s because of redevelopment, but are there any duplicate current ids? This could suggest that parcels are being combined in a redevelopment project.\
+There were 150,361 total records in the original combined data set.
+
 ```{r}
 # nrow(bind_rows_df)
 
 # length(unique(bind_rows_df$id))
 ```
+
 And 149,470 unique current ids, which means that some of the current ids are duplicated in the data set.
 
-After grouping by the current ids,  the data set has 868 records.
+After grouping by the current ids, the data set has 868 records.
+
 ```{r}
 group_current_id <- bind_rows_df |> 
   group_by(id) |> 
@@ -141,9 +156,11 @@ group_current_id <- bind_rows_df |>
 
 table1(~n, data = group_current_id)
 ```
-When this subset is filtered to the records with repeated current ids, there are 759 records. Within this subset, the majority of current ids appear 2 times in the original data set. 
+
+When this subset is filtered to the records with repeated current ids, there are 759 records. Within this subset, the majority of current ids appear 2 times in the original data set.
 
 When looking at these duplicated ids, the `n` field shows how many times the current id appears in the full data set of 150,361 records.
+
 ```{r}
 group_current_id_morethan1 <- group_current_id |> 
   inner_join(distinct(bind_rows_df), by = "id")
@@ -153,13 +170,16 @@ group_current_id_morethan1 |>
   rmarkdown::paged_table()
 ```
 
-When looking at the development type for the records with duplicated current ids: 
+When looking at the development type for the records with duplicated current ids:
+
 ```{r}
 table1(~development_type, data = group_current_id_morethan1)
 ```
+
 Over half of the 868 records are new development, and didn't replace any previously built structures.
 
 For the other development types - `rebuild or remodel` and `redevelopment`:
+
 ```{r}
 group_current_id_morethan1_notnew <- group_current_id_morethan1 |> 
   filter(development_type!="new development")
@@ -170,53 +190,63 @@ group_current_id_morethan1_notnew_compare <- group_current_id_morethan1_notnew |
 
 table1(~compare_id | development_type, group_current_id_morethan1_notnew_compare)
 ```
-Most of these parcels share the same base and current id (79%) - `compare_id == "same_ids"`. 
+
+Most of these parcels share the same base and current id (79%) - `compare_id == "same_ids"`.
 
 If parcels have the same current id and different base ids, this is likely because parcel boundaries shifted - multiple base parcels were combined into one for redevelopment purposes (for example, `id == 2546760` and `id == 1746049`):
+
 ```{r}
 group_current_id_morethan1_notnew_compare |> 
   filter(id == 2546760 | id == 1746049) |> 
   rmarkdown::paged_table()
 ```
-In the case of `id == 1746049`, a parcel with a 1924 single family detached structure and a parcel with a 1940 single family detached structure were combined into one parcel for a `rebuild or remodel` project that resulted in one 2016 single family detached structure. 
 
-In the case of `id == 2546760`, a parcel with a 1964 single family detached structure and a parcel with 2004 mobile homes were combined into one parcel for a `redvelopment` project that resulted in two 2021 single family detached structures. 
+In the case of `id == 1746049`, a parcel with a 1924 single family detached structure and a parcel with a 1940 single family detached structure were combined into one parcel for a `rebuild or remodel` project that resulted in one 2016 single family detached structure.
+
+In the case of `id == 2546760`, a parcel with a 1964 single family detached structure and a parcel with 2004 mobile homes were combined into one parcel for a `redvelopment` project that resulted in two 2021 single family detached structures.
 
 If parcels have the same current id and the same base ids, but they don't match each other, this is likely because the parcel boundaries didn't shift, but the structure(s) on one parcel was redeveloped to multiple and/or different structures - sometimes different types of structures (for example, `id == 19416` and `id == 34420`), sometimes the same type of structure (for example, `id == 19415`):
+
 ```{r}
 group_current_id_morethan1_notnew_compare |> 
   filter(id == 34420 | id == 19415 | id == 19416) |> 
   rmarkdown::paged_table()
 ```
-In the case of `id == 19415`, a parcel with a 1953 single family detached structure was redeveloped to 4 single family detached structures (4 parcel records) - all sharing the same base parcel boundary. When looking further into the data, it is 3 single family records and 1 condo record, which explains why there are two separate records instead of 1. 
 
-In the case of `id == 19416`, a parcel with a 1958 multifamily 2-4 unit structure was redeveloped to a 2017 single family attached structure and a 2017 multifamily 2-4 unit structure, both remaining within the same parcel boundary. 
+In the case of `id == 19415`, a parcel with a 1953 single family detached structure was redeveloped to 4 single family detached structures (4 parcel records) - all sharing the same base parcel boundary. When looking further into the data, it is 3 single family records and 1 condo record, which explains why there are two separate records instead of 1.
 
-In the case of `id == 34420`, a parcel with a 1922 single family detached structure was redeveloped to a 2024 multifamily 2-4 unit structure and a 2024 single family attached structure, both remaining within the same parcel boundary. 
+In the case of `id == 19416`, a parcel with a 1958 multifamily 2-4 unit structure was redeveloped to a 2017 single family attached structure and a 2017 multifamily 2-4 unit structure, both remaining within the same parcel boundary.
 
+In the case of `id == 34420`, a parcel with a 1922 single family detached structure was redeveloped to a 2024 multifamily 2-4 unit structure and a 2024 single family attached structure, both remaining within the same parcel boundary.
 
 ###### Check #1
+
 There are also cases of records where parcels have the same current `id` and the same `base_id`s, but they don't match each other, where all of the other fields match (for example `id == 2599413`).
 
-In the grouped data: 
+In the grouped data:
+
 ```{r}
 group_current_id_morethan1_notnew_compare |> 
   filter(id == 2599413) |> 
   rmarkdown::paged_table()
 ```
+
 For this parcel, there are three records in the original data:
+
 ```{r}
 bind_rows_df |> 
   filter(id == 2599413) |> 
   rmarkdown::paged_table()
 ```
-If all of the fields are the same, why are they duplicated? If the 1925	single family detached structure was redeveloped to three 2015	single family detached structures, shouldn't it be reflected in the `units_current` field?
 
+If all of the fields are the same, why are they duplicated? If the 1925 single family detached structure was redeveloped to three 2015 single family detached structures, shouldn't it be reflected in the `units_current` field?
 
 ###### Check #2
-There are also cases of records where the current `id` and the `base_id` match (`compare_id == "same_ids"`), indicating a one-to-one redevelopment (for example `id == 1068154` and `id ==2340727`). 
+
+There are also cases of records where the current `id` and the `base_id` match (`compare_id == "same_ids"`), indicating a one-to-one redevelopment (for example `id == 1068154` and `id ==2340727`).
 
 In the grouped data:
+
 ```{r}
 group_current_id_morethan1_notnew_compare |> 
   filter(id == 2340727 | id == 1068154) |> 
@@ -224,67 +254,83 @@ group_current_id_morethan1_notnew_compare |>
 ```
 
 When looking at the original data, these rows show up multiple times, which doesn't seem to make sense since the other fields include identical information.
+
 ```{r}
 bind_rows_df |> 
   filter(id == 2340727 | id == 1068154) |> 
   rmarkdown::paged_table()
 ```
+
 Upon looking into the data that follows this pattern, it seems like most, if not all, occur in Kitsap County. Does this only occur in Kitsap?
+
 ```{r}
 table1(~compare_id | source_df, data = group_current_id_morethan1_notnew_compare)
 ```
+
 There is one record in King where the current `id` and the `base_id` match.
 
-Filtering to this record in the grouped data to get the `id`: 
+Filtering to this record in the grouped data to get the `id`:
+
 ```{r}
 group_current_id_morethan1_notnew_compare |> 
   filter(source_df == "king" &
            compare_id == "same_ids") |> 
   rmarkdown::paged_table()
 ```
+
 Filtering the original data set using this record's `id`:
+
 ```{r}
 bind_rows_df |> 
   filter(id == 2870000030) |> 
   rmarkdown::paged_table()
 ```
-Searching for this record shows that there is an issue with ids - the same one is applied to two parcels - one in King and one in Pierce. The one in King is a rebuild or remodel (2019) and the one in Pierce is a new development (2016).  
 
+Searching for this record shows that there is an issue with ids - the same one is applied to two parcels - one in King and one in Pierce. The one in King is a rebuild or remodel (2019) and the one in Pierce is a new development (2016).
 
 #### Development Type
+
 ##### Region
+
 ```{r}
 table1(~development_type, data = group_combined)
 ```
-For the displacement risk mapping project, we are primarily interested in the `development_type == "rebuild or remodel"` and `development_type == "redevelopment"` because we want the base information - the year that the original structure was built on the parcel and the original number of units in that structure. The records that are new development do not have that information because they weren't replacing any older structures, therefore we are filtering out the 'new development' records.Regionally, about 55% of all development falls within the `new development` category. 
+
+For the displacement risk mapping project, we are primarily interested in the `development_type == "rebuild or remodel"` and `development_type == "redevelopment"` because we want the base information - the year that the original structure was built on the parcel and the original number of units in that structure. The records that are new development do not have that information because they weren't replacing any older structures, therefore we are filtering out the 'new development' records.Regionally, about 55% of all development falls within the `new development` category.
 
 When filtering out the `new development` records:
+
 ```{r}
 redev_df <- group_combined |> 
   filter(development_type != "new development")
 
 table1(~development_type, data = redev_df)
 ```
+
 A little over half of the projects involve a `rebuild or remodel` (54%).
 
-
 ##### County
+
 ```{r}
 table1(~development_type | source_df, data = group_combined)
 ```
-There is a wide range in the proportion of `new development` across the region - Snohomish has the lowest percentage (3%), while the majority of development falls within the `rebuild or remodel` or `redevelopment` categories. This contrasts with Pierce County, where the vast majority of development is `new development` with small proportions of development falling within the latter two categories. 
+
+There is a wide range in the proportion of `new development` across the region - Snohomish has the lowest percentage (3%), while the majority of development falls within the `rebuild or remodel` or `redevelopment` categories. This contrasts with Pierce County, where the vast majority of development is `new development` with small proportions of development falling within the latter two categories.
 
 When filtering out the `new development` records:
+
 ```{r}
 table1(~development_type | source_df, data = redev_df)
 ```
-Pierce County has a much higher rate of `rebuild or remodel` projects (74%) compared to `redevelopment` projects (26%). The other counties are more balanced - with the distribution closer to 50/50. 
 
+Pierce County has a much higher rate of `rebuild or remodel` projects (74%) compared to `redevelopment` projects (26%). The other counties are more balanced - with the distribution closer to 50/50.
 
 #### Structure Type
-Focusing on parcels that underwent `rebuild or remodel`/`redevelopment` 
+
+Focusing on parcels that underwent `rebuild or remodel`/`redevelopment`
 
 ##### Region
+
 ```{r}
 # reorder structure type categories so they are consistent
 # unique(redev_df$structure_type_base)
@@ -301,63 +347,83 @@ redev_ordered <- redev_df |>
 ```
 
 ###### Base Structure
-Distribution of original structure type - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`. 
+
+Distribution of original structure type - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`.
+
 ```{r}
 table1(~structure_type_base_ord, data = redev_ordered)
 ```
-Over 90% of the parcels had single family detached structures. The second most common was multifamily structures with 2-4 units (5%). 
 
-This data set includes parcels that underwent  `rebuild or remodel`, as well as `redevelopment`. What type of structures were REPLACED based on `development_type`?
+Over 90% of the parcels had single family detached structures. The second most common was multifamily structures with 2-4 units (5%).
+
+This data set includes parcels that underwent `rebuild or remodel`, as well as `redevelopment`. What type of structures were REPLACED based on `development_type`?
+
 ```{r}
 table1(~structure_type_base_ord | development_type, data = redev_ordered)
 ```
-When parcels underwent a `rebuild or remodel`, the majority of the structure types were originally single family detached (94%). When the parcels underwent `redevelopment`, base structure type is more varied - single family detached is still the majority (87%), but multifamily (10%) is the second most common. Then there is a large gap between the second and the third most common - mobile homes (1%). 
 
+When parcels underwent a `rebuild or remodel`, the majority of the structure types were originally single family detached (94%). When the parcels underwent `redevelopment`, base structure type is more varied - single family detached is still the majority (87%), but multifamily (10%) is the second most common. Then there is a large gap between the second and the third most common - mobile homes (1%).
 
 ###### Current Structure
-Distribution of current structure type - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`. 
+
+Distribution of current structure type - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`.
+
 ```{r}
 table1(~structure_type_current_ord, data = redev_ordered)
 ```
-The proportion of single family detached structures decreased by 10 percent points, although it remains the most common. The second most common structure type is single family attached which jumped from 0.1% to 11.5%. 
+
+The proportion of single family detached structures decreased by 10 percent points, although it remains the most common. The second most common structure type is single family attached which jumped from 0.1% to 11.5%.
 
 This data set includes parcels that underwent `rebuild or remodel`, as well as `redevelopment`. What type of structures were BUILT based on development type?
+
 ```{r}
 table1(~structure_type_current_ord | development_type, data = redev_ordered)
 ```
-When parcels underwent a `rebuild or remodel`, the majority of the structure types are single family detached (96%). When the parcels underwent `redevelopment`, current structure type is more varied - single family detached is still the majority (62%), but single family attached (25%) and multifamily with 2-4 units (9%) are second and third most common. 
+
+When parcels underwent a `rebuild or remodel`, the majority of the structure types are single family detached (96%). When the parcels underwent `redevelopment`, current structure type is more varied - single family detached is still the majority (62%), but single family attached (25%) and multifamily with 2-4 units (9%) are second and third most common.
 
 ##### County
+
 ###### Base Structure
+
 Distribution of original structure type by county - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`.
+
 ```{r}
 table1(~structure_type_base_ord | source_df, data = redev_ordered)
 ```
-Single family detached structures were most likely to undergo a `rebuild or remodel`/`redevelopment`. The rates vary by county: 99% of parcels that underwent `rebuild or remodel`/`redevelopment` in Snohomish County were single family detached structures, compared to 64% of parcels in Kitsap. The second most common structure types to undergo a `rebuild or remodel`/`redevelopment` were multifamily 2-4 unit structures in King and Snohomish Counties, while the second most common structure types in Kitsap and Pierce Counties were mobile homes. 
+
+Single family detached structures were most likely to undergo a `rebuild or remodel`/`redevelopment`. The rates vary by county: 99% of parcels that underwent `rebuild or remodel`/`redevelopment` in Snohomish County were single family detached structures, compared to 64% of parcels in Kitsap. The second most common structure types to undergo a `rebuild or remodel`/`redevelopment` were multifamily 2-4 unit structures in King and Snohomish Counties, while the second most common structure types in Kitsap and Pierce Counties were mobile homes.
 
 ###### Current Structure
+
 Distribution of current structure type by county - only focused on the parcels that underwent `rebuild or remodel`/`redevelopment`.
+
 ```{r}
 table1(~structure_type_current_ord | source_df, data = redev_ordered)
 ```
-Single family detached structures are still the most common for current structure type (of the parcels that underwent `rebuild or remodel`/`redevelopment`), but the proportion is lower across all counties. Single family attached are the second most common in King and Snohomish Counties, while the second most common in Kitsap and Pierce Counties are multifamily 2-4 unit structures. 
+
+Single family detached structures are still the most common for current structure type (of the parcels that underwent `rebuild or remodel`/`redevelopment`), but the proportion is lower across all counties. Single family attached are the second most common in King and Snohomish Counties, while the second most common in Kitsap and Pierce Counties are multifamily 2-4 unit structures.
 
 #### Structure Transition
-We can see how structures shifted over time. 
+
+We can see how structures shifted over time.
 
 ##### Region
+
 ```{r}
 table1(~structure_change, data = redev_ordered)
 ```
-Of the parcels that underwent `rebuild or remodel`/`redevelopment`, about 80% of structure types remained the same between the base and current years. 
 
+Of the parcels that underwent `rebuild or remodel`/`redevelopment`, about 80% of structure types remained the same between the base and current years.
 
 ```{r}
 table1(~structure_type_base_ord | structure_type_current_ord, data = redev_ordered)
 ```
-Of the parcels that underwent `rebuild or remodel`/`redevelopment`, the majority remained single family detached structures (96%). 70% of the current single family attached structures were originally single family detached. 
+
+Of the parcels that underwent `rebuild or remodel`/`redevelopment`, the majority remained single family detached structures (96%). 70% of the current single family attached structures were originally single family detached.
 
 If we want to visualize the transition of structure type:
+
 ```{r}
 # 1. Count transitions
 alluvial_data <- redev_ordered %>%
@@ -404,6 +470,7 @@ ggplot(alluvial_data, aes(axis1 = structure_type_base_ord,
 ```
 
 To clean the visual, we are only focusing on the parcels *when the structure changed* between the base year and current year.
+
 ```{r}
 # 1. Count transitions
 alluvial_data <- redev_ordered %>%
@@ -451,12 +518,15 @@ ggplot(alluvial_data, aes(axis1 = structure_type_base_ord,
 ```
 
 ##### County
+
 ```{r}
 table1(~structure_change | source_df, data = redev_ordered)
 ```
+
 Of the parcels that underwent `rebuild or remodel`/`redevelopment`, most remained the same - ranging between 77% (King and Kitsap Counties) to 84% in Pierce County, and 91% in Snohomish County. The most change occurred in King County (23%).
 
 Does this differ by county? We are only focusing on the parcels *when the structure changed* between the base year and current year.
+
 ```{r}
 # 1. Count transitions by county
 alluvial_data <- redev_ordered %>%
@@ -509,33 +579,41 @@ ggplot(alluvial_data, aes(axis1 = structure_type_base_ord,
 ```
 
 #### Development Type x Structure Type
+
 ##### Region
+
 ###### Base Structure
+
 ```{r}
 table1(~structure_type_base_ord | development_type, data = redev_ordered)
 ```
-When focusing on these two development types, there are 27,489 parcels that underwent some type of change. Because of the high proportion of single family detached structures in the region, it is not surprising that these make up the majority of all projects. 
+
+When focusing on these two development types, there are 27,489 parcels that underwent some type of change. Because of the high proportion of single family detached structures in the region, it is not surprising that these make up the majority of all projects.
 
 ###### Current Structure
+
 ```{r}
 table1(~structure_type_current_ord | development_type, data = redev_ordered)
 ```
-The records are almost split evenly between the two `development_type` categories, but the distribution differs when focusing on current structure type. For parcels that have single family detached, almost 2/3 are categorized as `redevelopment`, while almost all of the single family attached structures are categorized as `redevelopment`. This pattern continues with the other higher density structures. 
 
-
+The records are almost split evenly between the two `development_type` categories, but the distribution differs when focusing on current structure type. For parcels that have single family detached, almost 2/3 are categorized as `redevelopment`, while almost all of the single family attached structures are categorized as `redevelopment`. This pattern continues with the other higher density structures.
 
 [Back to top](#top)
 
 ### Age of structures
+
 #### Background
+
 Check distribution of base and current years
 
 Base year built distribution:
+
 ```{r}
 summary(redev_ordered$yrbuilt_base)
 ```
 
 The data have already been filtered so that the `new development` projects are not included. This means that the 3 NAs are missing data for `rebuild or remodel`/`redevelopment` projects. These NA records will be filtered out.
+
 ```{r}
 # remove any records without valid years
 # base_id = 1023761 - base year built is 0 - need to remove
@@ -547,11 +625,13 @@ summary(redev_ordered_filter$yrbuilt_base)
 ```
 
 Current year built distribution:
+
 ```{r}
 summary(redev_ordered$yrbuilt_current)
 ```
 
 Visualize distribution of base and current build years:
+
 ```{r}
 # generate histogram
 redev_ordered_filter %>%
@@ -578,7 +658,9 @@ redev_ordered_filter %>%
 ```
 
 #### Average lifespan of structures
+
 ##### Region
+
 ```{r}
 # calculate the number of years between base year and current year
 redev_ordered_filter_calc <- redev_ordered_filter |> 
@@ -592,6 +674,7 @@ redev_ordered_filter_calc <- redev_ordered_filter |>
 
 table1(~time_span, data = redev_ordered_filter_calc)
 ```
+
 The average and median age of the base structure before `rebuild or remodel`/`redevelopment`t was 70 years.
 
 ```{r}
@@ -637,6 +720,7 @@ redev_ordered_filter_calc %>%
 ```
 
 Is there a difference in age between development types - `rebuild or remodel` or `redevelopment`'?
+
 ```{r}
 # Calculate reference values per group
 group_stats <- redev_ordered_filter_calc %>%
@@ -688,10 +772,12 @@ redev_ordered_filter_calc %>%
 ```
 
 ##### County
+
 ```{r}
 table1(~time_span | source_df, data = redev_ordered_filter_calc)
 ```
-The average and median age of the base structure before  `rebuild or remodel`/`redevelopment` varied by county - older structures in King and Pierce Counties, younger structures in Kitsap and Snohomish Counties.
+
+The average and median age of the base structure before `rebuild or remodel`/`redevelopment` varied by county - older structures in King and Pierce Counties, younger structures in Kitsap and Snohomish Counties.
 
 ```{r}
 # Calculate reference values per group
@@ -738,6 +824,7 @@ redev_ordered_filter_calc %>%
 ```
 
 The distribution seems to vary between counties, but it is difficult to determine because of the large number of parcels that underwent `rebuild or remodel`/`redevelopment` in King County.
+
 ```{r}
 # 1. Summarize start/end bounds and mean/median milestones per county
 county_summary <- redev_ordered_filter_calc %>%
@@ -831,14 +918,16 @@ ggplot() +
   )
 ```
 
-
-
 [Back to top](#top)
 
 ### Number of units
+
 #### Background
+
 ##### Region
+
 How many units were on the base parcels?
+
 ```{r}
 table1(~units_base, data = redev_ordered_filter_calc)
 
@@ -846,19 +935,22 @@ table1(~units_base, data = redev_ordered_filter_calc)
 # more500_baseunits <- redev_ordered_filter |> 
 #   filter(units_base>500)
 ```
+
 The average number of units on the base parcels was over 1, but the median was 1, indicating that there were some larger structures that increased the average - this is reflected in the maximum number of units (580).
 
 The base parcels with the highest number of base units:
+
 ```{r}
 redev_ordered_filter_calc |> 
   arrange(desc(units_base)) |> 
   head(20) |> 
   rmarkdown::paged_table()
 ```
-There was one base parcel (`9821700005`) in King with 580 units. This record appears 7 times, which means that it was redeveloped. The next largest structures were in King, Snohomish, and Kitsap with 272, 245, and 160 units, respectively. 
 
+There was one base parcel (`9821700005`) in King with 580 units. This record appears 7 times, which means that it was redeveloped. The next largest structures were in King, Snohomish, and Kitsap with 272, 245, and 160 units, respectively.
 
 How many units are on the current parcels?
+
 ```{R}
 table1(~units_current_sum, data = redev_ordered_filter_calc)
 
@@ -866,18 +958,22 @@ table1(~units_current_sum, data = redev_ordered_filter_calc)
 # more500_currentunits <- redev_ordered_filter |> 
 #   filter(units_current_sum>500)
 ```
+
 The average number of units on the current parcels is 1.7 (more than the average number of base units - 1.7), but the median is still 1. Interestingly, the maximum number of current units is 554, so slightly smaller than the base maximum of 580.
 
 The current parcels with the highest number of base units:
+
 ```{r}
 redev_ordered_filter_calc |> 
   arrange(desc(units_current_sum)) |> 
   head(20) |> 
   rmarkdown::paged_table()
 ```
+
 When looking at the current number of units (`units_current_sum`), the distribution seems more evenly dispersed. Previously there was large jump from 580 to the next largest structure with 272 and 245 units.
 
-What does the distribution look like between base and current? 
+What does the distribution look like between base and current?
+
 ```{r}
 # generate histogram
 redev_ordered_filter_calc %>%
@@ -902,7 +998,9 @@ redev_ordered_filter_calc %>%
   ) +
   theme_minimal()
 ```
-It is difficult to see the distribution because of the wide range in number of units. We can use a pseudo-log scale (scales::pseudo_log_trans()) or a log10(x + 1) transformation so that 0 and 1 unit parcels remain valid while large multifamily developments up to 580 units stay visible on the same chart. 
+
+It is difficult to see the distribution because of the wide range in number of units. We can use a pseudo-log scale (scales::pseudo_log_trans()) or a log10(x + 1) transformation so that 0 and 1 unit parcels remain valid while large multifamily developments up to 580 units stay visible on the same chart.
+
 ```{r}
 # Reshape base and current units to compare distributions
 units_long <- redev_ordered_filter_calc %>%
@@ -939,19 +1037,25 @@ ggplot(units_long, aes(x = units, fill = period)) +
   ) +
   theme_minimal()
 ```
-While the majority of parcels had and continue to have one unit, this has shifted over time. There are more parcels with 2+ units than there were in the base year. 
+
+While the majority of parcels had and continue to have one unit, this has shifted over time. There are more parcels with 2+ units than there were in the base year.
 
 ##### County
+
 How many units were on the original parcels?
+
 ```{r}
 table1(~units_base | source_df, data = redev_ordered_filter_calc)
 ```
+
 The average number of units on the base parcels was over 1 for all counties - ranging from 1.13 in Pierce County to 1.47 in King County. The median was 1 for all counties. The maximum number of base units also varied greatly - lowest in Pierce County (32) and highest in King County (580).
 
 How many units are on the current parcels?
+
 ```{R}
 table1(~units_current_sum | source_df, data = redev_ordered_filter_calc)
 ```
+
 The average number of units on the current parcels ranges is higher in every county, but the medians are still 1. Interestingly the maximum number of current units is in Snohomish County (554). King County has the next largest structure in terms of number of units (550).
 
 ```{r}
@@ -994,17 +1098,21 @@ ggplot(units_long, aes(x = units, fill = period)) +
 ```
 
 #### Difference in number of units (Current-Base)
+
 For each base_id, subtracting the number of base units from the number of current units.
 
 ##### Region
+
 What is the difference in the number of units on a parcel between the base and current?
+
 ```{r}
 redev_units <- redev_ordered_filter_calc |> 
   mutate(units_change = units_current_sum-units_base)
 
 table1(~units_change, data = redev_units)
 ```
-The positive mean (2.27) indicates that the number of units generally increased over time, while the 0 median indicates there are a lot of parcels where the number of units remained the same as the base year. The large minimum and maximum values also show that there were a few development projects involving structures with many units. 
+
+The positive mean (2.27) indicates that the number of units generally increased over time, while the 0 median indicates there are a lot of parcels where the number of units remained the same as the base year. The large minimum and maximum values also show that there were a few development projects involving structures with many units.
 
 ```{r}
 ggplot(redev_units, aes(x = units_change)) +
@@ -1040,10 +1148,12 @@ ggplot(redev_units, aes(x = units_change)) +
 ```
 
 ##### County
+
 ```{r}
 table1(~units_change | source_df, data = redev_units)
 ```
-The average difference was largest in Snohomish (almost 4), followed by King (2), Kitsap (1.7), and Pierce (1.1). The large distribution between the counties indicate varying sub-regional development patterns. 
+
+The average difference was largest in Snohomish (almost 4), followed by King (2), Kitsap (1.7), and Pierce (1.1). The large distribution between the counties indicate varying sub-regional development patterns.
 
 ```{r}
 ggplot(redev_units, aes(x = units_change)) +
@@ -1079,18 +1189,23 @@ ggplot(redev_units, aes(x = units_change)) +
     panel.grid.minor = element_blank()
   )
 ```
-It's important to note that the y-axis ranges vary between the counties. The differences over time can still be seen in the general shapes of the distribution. 
 
+It's important to note that the y-axis ranges vary between the counties. The differences over time can still be seen in the general shapes of the distribution.
 
 [Back to top](#top)
 
 ### Intersections
+
 #### Development type and number of units
+
 ##### Region
+
 ```{r}
 table1(~ units_change | development_type, data = redev_units)
 ```
-Focusing on `development_type == "redevelopment"` because the maximum unit change for `rebuild or remodel` is 0. If we are interested in redevelopment factors that are more closely aligned with the previous methodology, we are only interested in the parcels that underwent a change that increased the number of units by at least 1. 
+
+Focusing on `development_type == "redevelopment"` because the maximum unit change for `rebuild or remodel` is 0. If we are interested in redevelopment factors that are more closely aligned with the previous methodology, we are only interested in the parcels that underwent a change that increased the number of units by at least 1.
+
 ```{r}
 redev_units_filter <- redev_units |> 
   filter(development_type=="redevelopment")
@@ -1101,9 +1216,11 @@ redev_units_filter <- redev_units |>
 ```
 
 #### Structure age and number of units
+
 Did the number of units that were redeveloped increase as the age of the base structure increased? The `rebuild or remodel` parcels are excluded from this exploration.
 
 ##### Region
+
 ```{r}
 ggplot(redev_units_filter, aes(x = time_span, y = units_change)) +
   geom_point() +
@@ -1120,9 +1237,11 @@ ggplot(redev_units_filter, aes(x = time_span, y = units_change)) +
   ) +
   theme_minimal()
 ```
+
 No relationship
 
 ##### County
+
 ```{r}
 ggplot(redev_units_filter, aes(x = time_span, y = units_change, color = source_df)) +
   geom_point() +
@@ -1139,12 +1258,15 @@ ggplot(redev_units_filter, aes(x = time_span, y = units_change, color = source_d
   ) +
   theme_minimal()
 ```
+
 No relationship
 
 #### Base build year and number of units
+
 Did the number of units increase as older parcels more recently underwent `redevelopment`? The `rebuild or remodel` parcels are excluded from this exploration.
 
 ##### Region
+
 ```{r}
 ggplot(redev_units_filter, aes(x = yrbuilt_base, y = units_change)) +
   geom_point() +
@@ -1161,12 +1283,15 @@ ggplot(redev_units_filter, aes(x = yrbuilt_base, y = units_change)) +
   ) +
   theme_minimal()
 ```
+
 No relationship
 
 #### Current build year and number of units
+
 Did the number of units increase as older parcels more recently underwent `redevelopment`? The `rebuild or remodel` parcels are excluded from this exploration.
 
 ##### Region
+
 ```{r}
 ggplot(redev_units_filter, aes(x = yrbuilt_current, y = units_change)) +
   geom_point() +
@@ -1183,103 +1308,126 @@ ggplot(redev_units_filter, aes(x = yrbuilt_current, y = units_change)) +
   ) +
   theme_minimal()
 ```
-No relationship 
 
-
+No relationship
 
 [Back to top](#top)
 :::
 
 ## Conclusions
-::: {.panel-tabset}
+
+::: panel-tabset
 ### Summary
-Based on this exploration, the values for building age and development factor that were used previously do not fit the data. 
 
-To develop a more accurate development capacity indicator, there are two considerations: 
+Based on this exploration, the values for building age and development factor that were used previously do not fit the data.
 
-1. **Development type(s)** - whether remodeling/rebuilding a parcel should be considered along with redevelopment, or if we only want to focus on the parcels that underwent redevelopment. 
-2. **Geography** - whether we want two values (age and redevelopment factor) to represent the whole region or 8  county-specific values (age and redevelopment factor x county). 
+To develop a more accurate development capacity indicator, there are two considerations:
 
-Based on the results *(available in other tabs)* here are some possible values: 
+1.  **Development type(s)** - whether remodeling/rebuilding a parcel should be considered along with redevelopment, or if we only want to focus on the parcels that underwent redevelopment.
+2.  **Geography** - whether we want two values (age and redevelopment factor) to represent the whole region or 8 county-specific values (age and redevelopment factor x county).
+
+Based on the results *(available in other tabs)* here are some possible values:
 
 #### Region
+
 ##### Remodel, Rebuild, Redevelop
 
-1. Age: 70 years
-2. Development Factor: 2 
+1.  Age: 70 years
+2.  Development Factor: 2
 
 ##### Redevelop
 
-1. Age: 70 years
-2. Development Factor: 4
+1.  Age: 70 years
+2.  Development Factor: 2 *(based on median - more conservative)*\
+    OR - \[2. Development Factor: 4 *(based on mean - less conservative)*\]
 
 #### County
+
 ##### Remodel, Rebuild, Redevelop
+
 *listed in alphabetical order (King, Kitsap, Pierce, Snohomish)*
 
-1. Ages: 70, 45, 70, 50
-2. Development Factors: 2, 1.5, 1, 3.5 
+1.  Ages: 70, 45, 70, 50
+2.  Development Factors: 2, 1.5, 1, 3.5
 
 ##### Redevelop
 
-1. Ages: 75, 55, 80, 55
-2. Development Factors: 2, 1, 1, 3
-
-
+1.  Ages: 75, 55, 80, 55
+2.  Development Factors: 2, 1, 1, 3 *(based on median - more conservative)*\
+    \[OR - 2. Development Factors: 4, 4, 4, 7 *(based on mean - less conservative)*\]
 
 [Back to top](#top)
 
-### Remodel/Rebuild AND Redevelopment 
+### Remodel/Rebuild AND Redevelopment
+
 Including parcels with `development_type == "rebuild or remodel" | development_type == "redevelopment"`
 
 #### Age Limit
+
 ##### Region
+
 ```{r}
-table1(~time_span, data = redev_ordered_filter_calc)
+table1(~time_span, data = redev_units)
 ```
+
 ##### County
+
 ```{r}
-table1(~time_span | source_df, data = redev_ordered_filter_calc)
+table1(~time_span | source_df, data = redev_units)
 ```
 
 #### Development Factor
+
 ##### Region
+
 ```{r}
 table1(~units_change, data = redev_units)
 ```
+
 ##### County
+
 ```{r}
 table1(~units_change | source_df, data = redev_units)
 ```
+
 \
 
 [Back to top](#top)
 
 ### Redevelopment
+
 Refining to parcels with `development_type == "redevelopment"`
 
 #### Age Limit
+
 ##### Region
+
 ```{r}
 table1(~time_span, data = redev_units_filter)
 ```
+
 ##### County
+
 ```{r}
 table1(~time_span | source_df, data = redev_units_filter)
 ```
 
 #### Development Factor
+
 ##### Region
+
 ```{r}
 table1(~units_change, data = redev_units_filter)
 ```
+
 ##### County
+
 ```{r}
 table1(~units_change | source_df, data = redev_units_filter)
 ```
+
 \
 
 [Back to top](#top)
-
 :::
-:::
+:::::
